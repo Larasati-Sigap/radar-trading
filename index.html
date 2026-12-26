@@ -67,7 +67,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:start;
 <section id="vw-dashboard" class="view">
 <style>
 .hero{padding-block:26px 20px;border-bottom:1.5px solid var(--line)}.hero small{font-size:15px}
-#hHead{font-size:clamp(28px,4.6vw,50px);font-weight:800;line-height:1.06;letter-spacing:-.02em;margin:6px 0 8px;max-width:22ch;text-wrap:balance}#hSub{font-size:17px;margin:0;max-width:64ch}#hRun{display:block;margin-top:10px;font-size:14px;color:var(--mut)}#hRun:empty{display:none}#hNow h2{margin:14px 0 0}
+#hHead{font-size:clamp(28px,4.6vw,50px);font-weight:800;line-height:1.06;letter-spacing:-.02em;margin:6px 0 8px;max-width:22ch;text-wrap:balance}#hSub{font-size:17px;margin:0;max-width:64ch}#hRun{display:block;margin-top:10px;font-size:14px;color:var(--mut)}#hRun:empty{display:none}.htf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:16px}.htf span{font-size:15px;max-width:60ch;flex:1 1 260px}.pseg button{min-width:56px;min-height:40px;font-size:15px;font-weight:800}.hoth{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px}#hNow h2{margin:14px 0 0}
 .home{display:grid;gap:26px 34px;padding-block:22px 40px;grid-template-columns:minmax(0,1fr)}@media(min-width:1000px){.home{grid-template-columns:minmax(0,1fr) 300px}}
 .home h2{font-size:22px;margin:0 0 10px}
 .tip{background:var(--card);border-radius:14px;padding:16px 18px;margin-bottom:22px;position:relative}.tip ol{margin:8px 0 0;padding-inline-start:20px;display:grid;gap:6px;max-width:70ch}.tip button{position:absolute;right:10px;top:10px;background:none;border:0;padding:6px 10px;font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
@@ -94,10 +94,10 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:start;
 .sess{margin-top:14px}.srow{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:8px;margin:6px 0;font-size:13px}.sbar{position:relative;height:12px;background:var(--line);border-radius:6px;overflow:hidden}.sbar i{position:absolute;top:0;bottom:0;background:var(--hd)}
 .sax{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px;font-size:12px;color:var(--mut)}.sax div{display:flex;justify-content:space-between}.now{position:absolute;top:0;bottom:0;width:3px;background:var(--dn)}
 </style>
-<div class="hero"><div class="wrap"><small id="hDate"></small><h1 id="hHead">Memuat harga live…</h1><p id="hSub"></p><small id="hRun"></small></div></div>
+<div class="hero"><div class="wrap"><small id="hDate"></small><h1 id="hHead">Memuat harga live…</h1><p id="hSub"></p><div class="htf"><div class="seg pseg" role="group" aria-label="Pilih timeframe"><button data-tf="1h">1H</button><button data-tf="4h">4H</button><button data-tf="1d">1D</button></div><span id="hTf"></span></div><p id="hOth" class="hoth" hidden></p><small id="hRun"></small></div></div>
 <div class="wrap home">
   <div>
-    <div class="tip" id="tip"><b>Cara pakainya</b><ol><li>Analisanya jalan terus selama halaman ini terbuka, termasuk di tab lain. Kalau sempat ditutup, sinyal yang masih berlaku langsung muncul lagi saat dibuka. Jam paling ramai 19.00–24.00 WIB.</li><li>Kalau ada kotak hijau (beli) atau merah muda (jual), pasang harga masuk, stop loss, dan TP persis seperti angkanya. Semua sinyal ditampilkan, Anda bebas pilih yang mana. Idealnya 1–2 trade sehari.</li><li>Kalau tidak ada, jangan dipaksakan. Dari semua aset, sinyal muncul kira-kira 5 kali seminggu, jadi ada hari yang kosong. Tekan ikon lonceng di aset yang ingin ditunggu.</li></ol><button id="tipX">Mengerti</button></div>
+    <div class="tip" id="tip"><b>Cara pakainya</b><ol><li>Analisanya jalan terus selama halaman ini terbuka, termasuk di tab lain. Kalau sempat ditutup, sinyal yang masih berlaku langsung muncul lagi saat dibuka. Jam paling ramai 19.00–24.00 WIB.</li><li>Kalau ada kotak hijau (beli) atau merah muda (jual), pasang harga masuk, stop loss, dan TP persis seperti angkanya. Semua sinyal ditampilkan, Anda bebas pilih yang mana. Idealnya 1–2 trade sehari.</li><li>Pilih timeframe di atas. 1H, 4H, dan 1D punya harga masuk, stop loss, dan TP sendiri. Untuk satu aset, ikuti satu timeframe saja.</li><li>Kalau tidak ada sinyal, jangan dipaksakan. Tekan ikon lonceng di aset yang ingin ditunggu.</li></ol><button id="tipX">Mengerti</button></div>
     <div id="hNow" hidden></div>
     <h2 id="hListT">Yang ditunggu</h2><div id="hList"></div>
   </div>
@@ -147,14 +147,15 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:start;
 #evB p{margin:0 0 8px;font-size:15px}.tier{padding:9px 12px;border-radius:10px;background:var(--card);font-size:14px!important}.tier.lemah{background:var(--pk);color:var(--pkk)}
 .sgl{list-style:none;margin:0 0 8px;padding:0;font-size:14px}.sgl li{display:grid;grid-template-columns:104px 40px minmax(0,1fr) auto;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
 #check{list-style:none;padding:0;margin:0;display:grid;gap:2px}#check label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:15px}#check input{width:20px;height:20px;min-height:0;flex:none;margin-top:1px;accent-color:var(--up)}
-@media(max-width:899px){.rp{order:-1}.wl{order:-2}}
+.rptf{display:none}.cmp{table-layout:fixed;font-size:14px;font-variant-numeric:tabular-nums}.cmp th,.cmp td{padding:7px 4px;text-align:end;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cmp tbody th{text-align:start;font-size:13px;color:var(--mut);font-weight:600;padding-inline-start:0}.cmp thead td{width:23%;border-bottom:1px solid var(--line)}.cmp thead th{font-size:14px}.cmp thead button{border:0;background:none;font-weight:800;min-height:36px;padding:0 6px;text-decoration:underline;text-underline-offset:3px}.cmp .me{background:var(--card)}.cmp thead .me button{text-decoration:none;color:var(--ink)}.cmp tr:nth-child(1) td{white-space:normal}#cmpN{display:block;margin-top:8px}
+@media(max-width:899px){.rp{order:-1}.wl{order:-2}.rptf{display:block}.rptf .seg{display:grid;grid-template-columns:repeat(3,1fr)}}
 </style>
 <div class="wrap term">
   <aside class="wl" aria-label="Daftar aset"><div id="wlList"></div></aside>
   <div class="ctr">
     <div class="chh">
       <div class="ahead" id="ahead"><h2 id="aName">–</h2><span id="aPrice"></span><span id="aChg"></span><span id="aMk" class="src csv" hidden>Pasar asli tutup</span></div>
-      <div class="tfr"><div class="seg" id="tfSeg" role="group" aria-label="Rentang candle di grafik"><button data-tf="15m">15m</button><button data-tf="1h">1H</button><button data-tf="4h">4H</button><button data-tf="1d">1D</button></div><span id="aSym" class="src"></span><span id="aSrc" class="src"></span></div>
+      <div class="tfr"><div class="seg" id="tfSeg" role="group" aria-label="Timeframe"><button data-tf="15m">15m</button><button data-tf="1h">1H</button><button data-tf="4h">4H</button><button data-tf="1d">1D</button></div><span id="aSym" class="src"></span><span id="aSrc" class="src"></span></div>
       <div class="tools scroll" id="ovl"></div>
     </div>
     <div class="chartcard">
@@ -170,11 +171,13 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:start;
     <div class="card btabs" id="detBox" hidden><div class="tabbar scroll" id="btab"><button data-t="sum">Ringkasan indikator</button><button data-t="mtf">Semua timeframe</button><button data-t="ind">Indikator</button><button data-t="adv">Struktur & volume</button><button data-t="lev">Level kunci</button><button data-t="pat">Pola</button><button data-t="news">Berita</button></div><div id="btBody"></div></div>
   </div>
   <aside class="rp">
+    <div class="rptf"><div class="seg pseg" role="group" aria-label="Pilih timeframe"><button data-tf="1h">1H</button><button data-tf="4h">4H</button><button data-tf="1d">1D</button></div></div>
     <div class="dec" id="dec" aria-live="polite"><small id="decK">Keputusan sekarang</small><b id="decB">MEMUAT</b><p id="decS"></p><div id="decBar" hidden><i id="decFill"></i></div><div id="decP"></div></div>
     <section class="pn2" id="plan" hidden><h3 id="pT">Rencana</h3><dl id="pRows"></dl><div id="psOut"></div><p id="pNote" class="warn" hidden></p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center"><button class="btn" id="toJournal">Catat ke jurnal</button><button class="btn" id="toAlert">Pasang alarm</button><small id="rpCnt"></small></div>
       <div class="two"><label>Modal (USD)<input id="acct" type="number" inputmode="decimal" min="1" step="any"></label><label>Risiko per trade (%)<input id="risk" type="number" inputmode="decimal" min="0.1" max="5" step="0.1"></label></div>
       <label class="bkp">Harga di Bybit sekarang (opsional)<span class="row2"><input id="bkPx" type="number" step="any" inputmode="decimal"><button class="btn ghost sm" id="bkClr" type="button">Hapus</button></span></label><small id="bkInfo"></small></section>
+    <section class="pn2" id="cmpBox" hidden><h3>Bandingkan timeframe</h3><table class="cmp" id="cmpT"></table><small id="cmpN"></small></section>
     <section class="pn2"><h3>Cek dulu sebelum menekan tombol beli atau jual</h3><ul id="check"></ul></section>
   </aside>
 </div>
@@ -230,10 +233,10 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:start;
 </style>
 <div class="hband"><div class="wrap"><h2>Semua aset</h2><p>Satu tabel untuk membandingkan semuanya. Klik judul kolom untuk mengurutkan, klik baris untuk membuka analisanya.</p></div></div>
 <div class="wrap">
-  <div class="fbar"><input id="scrQ" type="search" placeholder="Cari aset…" aria-label="Cari aset"><select id="scrG" aria-label="Kelompok"><option value="">Semua kelompok</option></select><label class="chk"><input type="checkbox" id="scrA"> Hanya yang ada sinyal atau sedang ditunggu</label></div>
+  <div class="fbar"><div class="seg pseg" role="group" aria-label="Pilih timeframe"><button data-tf="1h">1H</button><button data-tf="4h">4H</button><button data-tf="1d">1D</button></div><input id="scrQ" type="search" placeholder="Cari aset…" aria-label="Cari aset"><select id="scrG" aria-label="Kelompok"><option value="">Semua kelompok</option></select><label class="chk"><input type="checkbox" id="scrA"> Hanya yang ada sinyal atau sedang ditunggu</label></div>
   <div class="wladd"><label for="wlAdd">Tambah saham AS</label><input id="wlAdd" placeholder="mis. MSFT" autocomplete="off" maxlength="10"><button class="btn sm" id="wlAddBtn">Tambah</button><span id="wlMsg" role="status"></span></div>
   <div class="scroll"><table id="scrT"><thead><tr id="scrH"></tr></thead><tbody id="scrB"></tbody></table></div>
-  <p style="font-size:14px;color:var(--mut);margin:12px 0 32px;max-width:80ch">Hasil uji = rata-rata per sinyal setelah biaya, dalam R (1R = sebesar risiko Anda per trade). Indikator 1 jam hanya gambaran, tidak ikut menentukan keputusan.</p>
+  <p style="font-size:14px;color:var(--mut);margin:12px 0 32px;max-width:80ch">Keputusan, level, dan hasil uji mengikuti timeframe yang dipilih di atas. Hasil uji = rata-rata per sinyal setelah biaya, dalam R (1R = sebesar risiko Anda per trade). Indikator 1 jam hanya gambaran, tidak ikut menentukan keputusan.</p>
 </div>
 </section>
 
@@ -253,24 +256,31 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:start;
 </style>
 <div class="hband"><div class="wrap"><h2>Bukti uji</h2><p>Sebelum dipakai di sini, aturannya dijalankan mundur pada harga asli per jam tahun 2010 sampai 2026: emas, perak, minyak WTI dan Brent, S&P 500, Nasdaq 100, Apple, Tesla, Netflix, dan Bitcoin.</p></div></div>
 <div class="wrap bk">
-  <section><div class="trio"><div><b>3.126</b><span>sinyal diuji, sudah dipotong biaya 0,11% per trade, setara masuk dan keluar dengan market order di Bybit perpetual</span></div><div><b>5–6 dari 10</b><span>sinyal untung, kebanyakan untung kecil. Yang rugi biasanya sebesar stop loss</span></div><div><b class="up">+0,13R</b><span>rata-rata per sinyal. Kalau risiko $10 per trade, rata-rata +$1,30. Sejak 2021 lebih kecil: +0,06R</span></div></div>
-    <p class="ld" style="margin-top:18px">R artinya sebesar risiko Anda: kena stop loss = −1R. Kena TP 1 lalu sisanya impas = +0,3R. Kena TP 1 dan TP 2 = +3R. Dari 10 sinyal, 4–5 kena stop loss, 3 untung kecil, dan 2–3 untung besar. Yang besar itulah yang menutup semua ruginya, jadi setelah TP 1 biarkan sisanya jalan.</p></section>
-  <section><h3>Cocok untuk 1–2 trade per hari?</h3><p class="ld">Cocok sebagai patokan ideal. Analisanya sendiri tidak dibatasi: semua aset dihitung terus dan semua sinyal ditampilkan.</p><ul class="cav">
+  <section class="scroll"><h3>1H, 4H, atau 1D?</h3><p class="ld">Tiap timeframe punya harga masuk, stop loss, dan TP sendiri, dan diuji sendiri-sendiri di data yang sama. Angkanya rata-rata untung per sinyal untuk risiko $10, setelah biaya 0,11%.</p>
+    <table class="tight" style="min-width:720px"><thead><tr><th>Timeframe</th><th class="num">Rata-rata</th><th class="num">Kalau kena funding</th><th class="num">Sejak 2021</th><th class="num">Untung</th><th class="num">Jarak SL</th><th>Sinyal muncul</th><th>Biasanya ditahan</th></tr></thead><tbody id="tfCmp"></tbody></table>
+    <ul class="cav" style="margin-top:16px">
+    <li><b>Kenapa SL dan TP pendek di 1H rugi?</b> Biayanya tetap 0,11%, sedangkan SL-nya cuma 0,4%. Artinya lebih dari seperempat risiko tiap trade sudah habis untuk biaya sebelum harga bergerak. Menunggu harga balik dulu ke level tembus juga dicoba, hasilnya lebih buruk, karena yang naik kencang biasanya tidak balik.</li>
+    <li><b>Timeframe lain bukan peluang tambahan.</b> 96% sinyal 4H muncul saat posisi 1H di aset yang sama masih terbuka. Pilih satu timeframe untuk satu aset.</li>
+    <li><b>Funding</b> dihitung dengan perkiraan 0,02% per hari. Makin lama ditahan, makin terasa. Cek angka yang sebenarnya di Bybit.</li>
+    <li><b>Di 1D, banyak untungnya karena pasarnya memang naik.</b> Aturan 1D dicoba di 28 saham besar AS (2010–2026): rata-rata +$1,79. Tapi beli kapan saja di saham yang sama, dengan SL dan TP yang sama, hasilnya +$1,83.</li></ul></section>
+  <section><div style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:18px"><h3 style="margin:0">Rincian untuk <span class="btf">1H</span></h3><div class="seg pseg" role="group" aria-label="Pilih timeframe"><button data-tf="1h">1H</button><button data-tf="4h">4H</button><button data-tf="1d">1D</button></div></div><div class="trio" id="trio"></div>
+    <p class="ld" style="margin-top:18px">R artinya sebesar risiko Anda: kena stop loss = −1R. Kena TP 1 lalu sisanya impas = +0,3R. Kena TP 1 dan TP 2 = +3R. Dari 10 sinyal, <span id="mix"></span>. Yang untungnya besar itulah yang menutup semua ruginya, jadi setelah TP 1 biarkan sisanya jalan.</p></section>
+  <section><h3>1H: cocok untuk 1–2 trade per hari?</h3><p class="ld">Cocok sebagai patokan ideal. Analisanya sendiri tidak dibatasi: semua aset dihitung terus dan semua sinyal ditampilkan.</p><ul class="cav">
     <li>Dari semua aset muncul kira-kira 5 sinyal seminggu. Dalam 10 hari kerja, rata-rata 4 hari kosong, 3 hari satu sinyal, dan 3 hari dua sinyal atau lebih.</li>
     <li>TP 1 dibuat dekat supaya pas dengan ritme harian. Lebih dari separuh sinyal mencapainya, dan hampir separuhnya dalam 24 jam pertama.</li>
     <li>Sisa posisi dibiarkan sampai 10 hari dengan stop loss di harga masuk. Kalau semuanya dipaksa tutup dalam 24 jam, rata-ratanya tinggal +0,03R, praktis impas.</li>
     <li><b>Mau ambil lebih dari 2?</b> Boleh. Di uji, rata-rata per sinyalnya praktis sama, entah diambil 1, 2, atau semuanya. Yang bertambah adalah risikonya: pernah ada 4 stop loss di hari yang sama, dan hari terburuknya −3,4R (di luar aset yang buktinya lemah). Dengan risiko 0,5% per trade, itu sekitar −1,7% modal dalam sehari.</li></ul></section>
-  <section class="scroll"><h3>Biaya sangat menentukan</h3><p class="ld">Untuk akun biasa, Bybit perpetual memotong 0,055% tiap market order dan 0,02% tiap limit order (per Desember 2026). Masuk dan keluar dengan market order berarti 0,11%. Pasang TP sebagai limit order, dan bandingkan dengan biaya Bybit CFD untuk aset yang sama.</p><table class="tight" style="max-width:560px"><thead><tr><th>Biaya masuk + keluar</th><th class="num">Semua aset</th><th class="num">Emas saja</th></tr></thead><tbody><tr><td>0,11%</td><td class="num up"><b>+0,13R</b></td><td class="num up"><b>+0,06R</b></td></tr><tr><td>0,05%</td><td class="num up"><b>+0,17R</b></td><td class="num up"><b>+0,13R</b></td></tr><tr><td>0,02%</td><td class="num up"><b>+0,19R</b></td><td class="num up"><b>+0,17R</b></td></tr></tbody></table></section>
-  <section><h3>Hasil per tahun</h3><p class="ld">Total R dari semua sinyal. Tiga tahun rugi (2011, 2012, 2022), sisanya untung. Data emas berakhir September 2025; perak, Brent, dan saham September 2023; WTI Mei 2020. Jadi 2024 dan 2025 hanya emas dan Bitcoin, dan 2026 hanya Bitcoin.</p><svg id="yrC" role="img" aria-label="Total R per tahun, 2010 sampai 2026"></svg></section>
-  <section class="scroll"><h3>Aset mana yang paling bisa dipercaya</h3><p class="ld">Emas, saham AS, dan Bitcoin hanya diambil arah <b>beli</b>. Posisi jual di emas dan saham AS rugi sebelum maupun sesudah 2021; di Bitcoin ruginya sejak 2021. Perak, Brent, dan S&P 500 impas atau rugi di uji, jadi tidak masuk pilihan utama dan ukurannya dipotong setengah. NVIDIA diuji dengan data harian, karena data per jamnya tidak tersedia.</p><table class="tight"><thead><tr><th>Aset</th><th>Periode</th><th class="num">Sinyal</th><th class="num">Untung</th><th class="num">Rata-rata</th><th class="num">Sejak 2021</th><th>Kesimpulan</th></tr></thead><tbody id="evAll"></tbody></table></section>
-  <section class="scroll"><h3>Teknik populer yang ikut diuji</h3><p class="ld">Data dan biayanya sama. Hampir semua teknik yang ramai dibahas rugi kalau dipakai sendirian di grafik 1 jam. Skor lama Radar juga rugi, karena itu sekarang diganti.</p><table class="tight" id="techT"><thead><tr><th>Teknik</th><th class="num">Trade</th><th class="num">Untung</th><th>Rugi · Untung</th><th class="num">Rata-rata</th></tr></thead><tbody id="tech"></tbody></table></section>
+  <section class="scroll"><h3>1H: biaya sangat menentukan</h3><p class="ld">Untuk akun biasa, Bybit perpetual memotong 0,055% tiap market order dan 0,02% tiap limit order (per Desember 2026). Masuk dan keluar dengan market order berarti 0,11%. Pasang TP sebagai limit order, dan bandingkan dengan biaya Bybit CFD untuk aset yang sama.</p><table class="tight" style="max-width:560px"><thead><tr><th>Biaya masuk + keluar</th><th class="num">Semua aset</th><th class="num">Emas saja</th></tr></thead><tbody><tr><td>0,11%</td><td class="num up"><b>+0,13R</b></td><td class="num up"><b>+0,06R</b></td></tr><tr><td>0,05%</td><td class="num up"><b>+0,17R</b></td><td class="num up"><b>+0,13R</b></td></tr><tr><td>0,02%</td><td class="num up"><b>+0,19R</b></td><td class="num up"><b>+0,17R</b></td></tr></tbody></table></section>
+  <section><h3>Hasil <span class="btf">1H</span> per tahun</h3><p class="ld">Total R dari semua sinyal. <span id="yrBad"></span> Data emas berakhir September 2025; perak, Brent, dan saham September 2023; WTI Mei 2020. Jadi 2024 dan 2025 hanya emas dan Bitcoin, dan 2026 hanya Bitcoin.</p><svg id="yrC" role="img" aria-label="Total R per tahun, 2010 sampai 2026"></svg></section>
+  <section class="scroll"><h3>Aset mana yang paling bisa dipercaya di <span class="btf">1H</span></h3><p class="ld">Emas, saham AS, dan Bitcoin hanya diambil arah <b>beli</b>. Posisi jual di emas dan saham AS rugi sebelum maupun sesudah 2021; di Bitcoin ruginya sejak 2021. Aset yang kesimpulannya “Bukti lemah” tidak masuk pilihan utama dan ukurannya dipotong setengah. NVIDIA diuji dengan data harian, karena data per jamnya tidak tersedia; untuk 4H belum bisa diuji.</p><table class="tight"><thead><tr><th>Aset</th><th>Periode</th><th class="num">Sinyal</th><th class="num">Untung</th><th class="num">Rata-rata</th><th class="num">Sejak 2021</th><th>Kesimpulan</th></tr></thead><tbody id="evAll"></tbody></table></section>
+  <section class="scroll"><h3>Teknik populer yang ikut diuji di 1H</h3><p class="ld">Data dan biayanya sama. Hampir semua teknik yang ramai dibahas rugi kalau dipakai sendirian di grafik 1 jam. Skor lama Radar juga rugi, karena itu sekarang diganti.</p><table class="tight" id="techT"><thead><tr><th>Teknik</th><th class="num">Trade</th><th class="num">Untung</th><th>Rugi · Untung</th><th class="num">Rata-rata</th></tr></thead><tbody id="tech"></tbody></table></section>
   <section><h3>Yang perlu Anda tahu sebelum percaya</h3><ul class="cav">
-    <li><b>Rugi beruntun itu normal.</b> Di uji ini pernah 11 kali berturut-turut, dan penurunan terdalamnya 46R. Dengan risiko 1% per trade itu sekitar −38% modal, dengan 0,5% sekitar −21%. Mulailah dari 0,5%.</li>
-    <li><b>Aturan ini tidak manjur di semua pasar.</b> Dicoba di 39 pasar lain (forex, indeks luar AS, gas alam, gandum, kripto lain), rata-ratanya −0,02R, alias impas. Di hampir 500 saham anggota S&P 500 malah rugi tipis. Keunggulannya hanya terlihat di aset yang sering tren kuat, dan bisa hilang kalau trennya berhenti.</li>
+    <li><b>Rugi beruntun itu normal.</b> <span id="rugi"></span></li>
+    <li><b>Aturan ini tidak manjur di semua pasar.</b> Yang 1H dicoba di 39 pasar lain (forex, indeks luar AS, gas alam, gandum, kripto lain), rata-ratanya −0,02R, alias impas. Di hampir 500 saham anggota S&P 500 malah rugi tipis. Keunggulannya hanya terlihat di aset yang sering tren kuat, dan bisa hilang kalau trennya berhenti.</li>
     <li><b>Hasil uji biasanya lebih indah dari kenyataan.</b> Daftar aset, aturan “hanya beli”, dan jarak TP dipilih setelah melihat hasilnya, jadi anggap angka sebenarnya lebih kecil.</li>
-    <li><b>Sebagian untungnya karena harganya memang naik bertahun-tahun.</b> Beli kapan saja dengan stop loss dan TP yang sama menghasilkan −0,03R di emas, +0,05R di Bitcoin, dan +0,12R di saham AS (Apple, Tesla, Netflix). Dengan sinyal: +0,06R, +0,28R, dan +0,32R.</li>
-    <li><b>Harga di sini dari kontrak perpetual</b>, sedangkan ujinya dari harga spot, CFD, dan indeks. Biaya pendanaan (funding) perpetual juga belum dihitung.</li></ul></section>
-  <section><h3>Uji di data terbaru</h3><p class="ld">Aturan yang sama dijalankan pada data live di browser Anda, sekitar 200 hari terakhir. Pilihan biaya di sini berlaku untuk seluruh aplikasi.</p>
+    <li><b>Sebagian untungnya karena harganya memang naik bertahun-tahun.</b> Beli kapan saja dengan stop loss dan TP yang sama di 1H menghasilkan −0,03R di emas, +0,05R di Bitcoin, dan +0,12R di saham AS (Apple, Tesla, Netflix). Dengan sinyal 1H: +0,06R, +0,28R, dan +0,32R. Di 4H: +0,02R, +0,13R, dan +0,14R, sedangkan dengan sinyal +0,16R, +0,41R, dan +0,29R.</li>
+    <li><b>Harga di sini dari kontrak perpetual</b>, sedangkan ujinya dari harga spot, CFD, dan indeks. Biaya pendanaan (funding) perpetual hanya dihitung di kolom “Kalau kena funding” di atas.</li></ul></section>
+  <section><h3>Uji <span class="btf">1H</span> di data terbaru</h3><p class="ld">Aturan yang sama dijalankan pada data live di browser Anda, sekitar 200 hari terakhir. Pilihan biaya di sini berlaku untuk seluruh aplikasi.</p>
     <div class="ctl"><label>Aset<select id="btAsset"></select></label><label>Biaya masuk + keluar<select id="btFee"><option value="0.0002">0,02%</option><option value="0.0005">0,05%</option><option value="0.0011">0,11% (market order Bybit)</option><option value="0.002">0,20%</option></select></label></div>
     <p id="btVerdict"></p><div class="tiles" id="btTiles" style="margin-bottom:12px"></div>
     <div class="grid2"><div><svg id="btCurve" role="img" aria-label="Total R dari waktu ke waktu"></svg><div class="scroll"><table class="tight"><thead><tr><th>Masuk</th><th>Arah</th><th class="num">Harga</th><th class="num">Stop loss</th><th>Akhirnya</th><th>Hasil</th></tr></thead><tbody id="btTrades"></tbody></table></div></div>
@@ -845,30 +855,54 @@ function isOpen(t,cls){if(cls==='c')return true;const p=nyp(t),H=hols(p.k);if(cl
 function nextOpen(t,cls){let x=Math.ceil(t/1800)*1800;for(let i=0;i<48*9;i++,x+=1800)if(isOpen(x,cls))return x;return N}
 const hot=(t,cls)=>{const h=nyp(t).h;return cls==='s'||cls==='i'?h>=9&&h<16:h>=2&&h<16};
 function roll(a,n,mx){const o=fill(a.length),q=[];let hd=0;for(let i=0;i<a.length;i++){while(q.length>hd&&(mx?a[q[q.length-1]]<=a[i]:a[q[q.length-1]]>=a[i]))q.pop();q.push(i);if(q[hd]<=i-n)hd++;if(i>=n-1)o[i]=a[q[hd]]}return o}
-function sysCalc(B,cls,lo){ // lo: hanya beli. Berlaku untuk saham AS dan emas (posisi jual rugi sebelum dan sesudah 2021) serta Bitcoin (jual rugi sejak 2021)
-  const X={cls,stk:cls==='s'||cls==='i',lo:cls==='s'||cls==='i'||!!lo,t:[],o:[],h:[],l:[],c:[],v:[]};
+/* Tiga gaya, satu cara kerja: ikut tren, masuk saat candle ditutup menembus level.
+   1h: arah dari tren harian, SL 0,7x gerak harian (saham 1x). 4h: tembusan candle 4 jam, SL 3x gerak candle 4 jam. 1d: tembusan 20 hari searah tren harian, SL 2x gerak harian.
+   n1/n2: panjang tembusan dalam candle, st: SL dalam ATR candle-nya, days: batas hari bursa, ag: boleh sinyal lanjutan. */
+const TG={'1h':{sec:3600,n1:55,n2:120,days:10,ag:1},'4h':{sec:14400,n1:55,n2:120,st:3,days:10},'1d':{sec:86400,n1:20,n2:55,st:2,days:30,own:1}};
+const dkey=(t,cls)=>cls==='c'?Math.floor(t/86400):Math.floor((t+(nyo(t)+7)*3600)/86400);
+const grp=(t,cls,tf)=>tf==='1d'?dkey(t,cls):Math.floor(t/TG[tf].sec);
+function isEnd(t,cls,tf){ // apakah candle 1 jam yang mulai di t adalah bagian terakhir dari candle besarnya
+  if(tf==='1h')return true;const g=grp(t,cls,tf);for(let u=t+3600,k=0;k<24&&grp(u,cls,tf)===g;u+=3600,k++)if(keep(u,cls))return false;return true}
+function nextClose(t,cls,tf){ // kapan candle yang sedang berjalan ditutup
+  let u=Math.floor(t/3600)*3600;for(let k=0;k<24*9;k++,u+=3600)if(keep(u,cls)&&isEnd(u,cls,tf))return u+3600;return N}
+const trng=B=>B.c.map((x,i)=>i?max(B.h[i]-B.l[i],abs(B.h[i]-B.c[i-1]),abs(B.l[i]-B.c[i-1])):B.h[i]-B.l[i]);
+function sysCalc(B,cls,lo,tf,cfg){ // B: candle 1 jam. lo: hanya beli. Berlaku untuk saham AS dan emas (posisi jual rugi sebelum dan sesudah 2021) serta Bitcoin (jual rugi sejak 2021)
+  tf=tf||'1h';const g=Object.assign({},TG[tf],cfg),X={tf,g,cls,stk:cls==='s'||cls==='i',lo:cls==='s'||cls==='i'||!!lo,t:[],o:[],h:[],l:[],c:[],v:[]};
   for(let i=0;i<B.t.length;i++)if(keep(B.t[i],cls)){X.t.push(B.t[i]);X.o.push(B.o[i]);X.h.push(B.h[i]);X.l.push(B.l[i]);X.c.push(B.c[i]);X.v.push(B.v[i]||0)}
   const n=X.n=X.t.length;if(n<130)return null;
-  X.e200=ema(X.c,200);X.vs=sma(X.v,20);X.hasV=X.v.some(x=>x>0);
-  X.h55=roll(X.h,55,1);X.l55=roll(X.l,55,0);X.h120=roll(X.h,120,1);X.l120=roll(X.l,120,0);
   const D=X.D={k:[],o:[],h:[],l:[],c:[]};X.ix=[];let last=null;
-  for(let i=0;i<n;i++){const k=cls==='c'?Math.floor(X.t[i]/86400):Math.floor((X.t[i]+(nyo(X.t[i])+7)*3600)/86400);
+  for(let i=0;i<n;i++){const k=dkey(X.t[i],cls);
     if(k!==last){D.k.push(k);D.o.push(X.o[i]);D.h.push(X.h[i]);D.l.push(X.l[i]);D.c.push(X.c[i]);last=k}else{const j=D.c.length-1;D.h[j]=max(D.h[j],X.h[i]);D.l[j]=min(D.l[j],X.l[i]);D.c[j]=X.c[i]}X.ix.push(D.c.length-1)}
-  D.e20=ema(D.c,20);D.e50=ema(D.c,50);D.atr=rma(D.c.map((x,i)=>i?max(D.h[i]-D.l[i],abs(D.h[i]-D.c[i-1]),abs(D.l[i]-D.c[i-1])):D.h[i]-D.l[i]),14);
+  D.e20=ema(D.c,20);D.e50=ema(D.c,50);D.atr=rma(trng(D),14);
+  let T=X;if(tf!=='1h'){ // gabungkan candle 1 jam jadi candle 4 jam atau harian
+    T=X.T={t:[],o:[],h:[],l:[],c:[],v:[],z:[]};last=null;
+    for(let i=0;i<n;i++){const k=grp(X.t[i],cls,tf);let j=T.c.length-1;
+      if(k!==last){T.t.push(X.t[i]);T.o.push(X.o[i]);T.h.push(X.h[i]);T.l.push(X.l[i]);T.c.push(X.c[i]);T.v.push(X.v[i]);T.z.push(i);last=k}
+      else{T.h[j]=max(T.h[j],X.h[i]);T.l[j]=min(T.l[j],X.l[i]);T.c[j]=X.c[i];T.v[j]+=X.v[i];T.z[j]=i}}
+    T.n=T.c.length;T.done=isEnd(X.t[n-1],cls,tf)?T.n:T.n-1;T.atr=rma(trng(T),14)}
+  else X.T=X;
+  T.e200=ema(T.c,200);T.vs=sma(T.v,20);X.hasV=X.v.some(x=>x>0);
+  T.h55=roll(T.h,g.n1,1);T.l55=roll(T.l,g.n1,0);T.h120=roll(T.h,g.n2,1);T.l120=roll(T.l,g.n2,0);
   return X;
 }
-function sysScore(X,i,d,lv){ // lv: skor andai harga menutup tepat lewat level itu
-  const D=X.D,k=X.ix[i]-1;if(k<51||!ok(D.e50[k])||!ok(D.atr[k]))return null;
-  const a=D.atr[k],c=ok(lv)?lv:X.c[i],p={},q={};
+const lastJ=X=>X.T===X?X.n-1:X.T.done-1;                              // candle terakhir yang sudah ditutup
+const dayOf=(X,j)=>X.ix[X.T===X?j:X.T.z[j]]-(X.g.own?0:1);            // hari yang dipakai untuk membaca tren
+const riskAt=(X,j)=>X.g.st?X.g.st*X.T.atr[j]:(X.stk?1:.7)*X.D.atr[dayOf(X,j)]; // jarak stop loss
+function sysScore(X,j,d,lv){ // j: nomor candle di timeframe-nya. lv: skor andai harga menutup tepat lewat level itu
+  if(j<0)return null;const D=X.D,T=X.T,k=dayOf(X,j);if(k<51||!ok(D.e50[k])||!ok(D.atr[k]))return null;
+  const a=D.atr[k],c=ok(lv)?lv:T.c[j],p={},q={};
   q.a=d*(D.c[k]-D.e50[k])>0;q.b=d*(D.e20[k]-D.e50[k])>0;p.d1=(q.a?10:0)+(q.b?10:0);
-  q.m20=d*(D.c[k]-D.c[k-20])/a;p.m20=q.m20>.8?10:q.m20>0?5:0;q.m5=d*(D.c[k]-D.c[k-5])/a;p.m5=q.m5>0?5:0;p.e200=d*(c-X.e200[i])>0?5:0;
-  if(ok(lv)){const f=d>0?X.h120[i]:X.l120[i];p.brk=(d>0?lv>=f:lv<=f)?30:20;p.clv=10;p.vol=X.hasV?10:5;p.ses=10}
-  else{const x5=d>0?c>X.h55[i-1]:c<X.l55[i-1],x12=d>0?c>X.h120[i-1]:c<X.l120[i-1];p.brk=x12?30:x5?20:0;q.x=x5;
-    const r=X.h[i]-X.l[i];q.clv=r>0?d*((c-X.l[i])-(X.h[i]-c))/r:0;p.clv=q.clv>.7?10:q.clv>.5?6:0;q.vr=X.hasV?X.v[i]/X.vs[i]:N;p.vol=!X.hasV?5:q.vr>1.3?10:q.vr>1.05?7:0;p.ses=hot(X.t[i],X.cls)?10:0}
+  q.m20=d*(D.c[k]-D.c[k-20])/a;p.m20=q.m20>.8?10:q.m20>0?5:0;q.m5=d*(D.c[k]-D.c[k-5])/a;p.m5=q.m5>0?5:0;p.e200=d*(c-T.e200[j])>0?5:0;
+  if(ok(lv)){const f=d>0?T.h120[j]:T.l120[j];p.brk=(d>0?lv>=f:lv<=f)?30:20;p.clv=10;p.vol=X.hasV?10:5;p.ses=10}
+  else{const x5=d>0?c>T.h55[j-1]:c<T.l55[j-1],x12=d>0?c>T.h120[j-1]:c<T.l120[j-1];p.brk=x12?30:x5?20:0;q.x=x5;
+    const r=T.h[j]-T.l[j];q.clv=r>0?d*((c-T.l[j])-(T.h[j]-c))/r:0;p.clv=q.clv>.7?10:q.clv>.5?6:0;q.vr=X.hasV?T.v[j]/T.vs[j]:N;p.vol=!X.hasV?5:q.vr>1.3?10:q.vr>1.05?7:0;p.ses=hot(T.t[j],X.cls)?10:0}
   let s=0;for(const z in p)s+=p[z];return {s,p,q,dir:d};
 }
-// Gaya harian: TP1 di 1R (tutup sepertiga, SL pindah ke harga masuk), TP2 di 4R, paling lama 10 hari bursa.
-// Satu aset boleh memberi satu sinyal lanjutan setelah TP1 sinyal pertamanya kena.
+const pass=(X,z,thr)=>X.g.own?z.q.a&&z.q.b:z.s>=thr; // 1d: cukup searah tren harian; 1h dan 4h: skor minimal
+/* saham AS: hanya candle yang ditutup di jam bursa New York */
+const sesOk=(X,j)=>{if(!X.stk||X.g.own)return true;if(X.T===X)return hot(X.t[j],X.cls);const h=nyp(X.t[X.T.z[j]]).h;return h>=9&&h<16};
+// TP1 di 1R (tutup sepertiga, SL pindah ke harga masuk), TP2 di 4R, dan batas hari menurut gayanya.
+// Di 1h, satu aset boleh memberi satu sinyal lanjutan setelah TP1 sinyal pertamanya kena.
 const RP={p1:1,f1:1/3,p2:4,days:10};
 function sysBar(p,h,l,q0,c,t,end,fee){ // satu candle untuk satu posisi: SL dicek dulu, lalu TP1, TP2, batas waktu
   const d=p.dir;
@@ -879,34 +913,36 @@ function sysBar(p,h,l,q0,c,t,end,fee){ // satu candle untuk satu posisi: SL dice
 }
 function sysOpen(p,e,t,k){const d=p.dir;p.e=e;p.t=t;p.k=k;p.sl=p.sl0=e-d*p.r;p.tp1=e+d*RP.p1*p.r;p.tp2=e+d*RP.p2*p.r;return p}
 function sysRun(X,o){
-  o=o||{};const T=[],thr=o.thr||75,fee=o.fee==null?.0011:o.fee,sk=X.stk?1:.7;let A=[];
-  for(let i=121;i<X.n;i++){
+  o=o||{};const L=[],thr=o.thr||75,fee=o.fee==null?.0011:o.fee,T=X.T,one=T===X,g=X.g;let A=[],j=-1;
+  for(let i=one?121:0;i<X.n;i++){
+    if(one)j=i;else while(j+1<T.n&&T.z[j+1]<=i)j++; // j: candle besar terakhir yang bagian akhirnya sudah lewat
     if(A.length){let hit=false;const eod=i+1<X.n&&X.ix[i+1]!==X.ix[i];
-      for(const p of A){const full=p.w===1;sysBar(p,X.h[i],X.l[i],X.o[i],X.c[i],X.t[i],eod&&X.ix[i]-p.k>=RP.days,fee);if(p.why)T.push(p);if(full&&(p.why||p.w<1))hit=true}
-      A=A.filter(p=>!p.why);if(hit||A.length>1||A.some(p=>p.w===1))continue}
-    let S=null;for(const d of X.lo?[1]:[1,-1]){const z=sysScore(X,i,d);if(z&&z.q.x&&z.s>=thr&&(!X.stk||z.p.ses))S=z}
-    if(!S||(A.length&&A[0].dir!==S.dir))continue;const r=sk*X.D.atr[X.ix[i]-1];if(!(r>0))continue;
+      for(const p of A){const full=p.w===1;sysBar(p,X.h[i],X.l[i],X.o[i],X.c[i],X.t[i],eod&&X.ix[i]-p.k>=g.days,fee);if(p.why)L.push(p);if(full&&(p.why||p.w<1))hit=true}
+      A=A.filter(p=>!p.why);if(hit||(g.ag?A.length>1||A.some(p=>p.w===1):A.length))continue}
+    if(!one&&(j<0||T.z[j]!==i||j>=T.done))continue;
+    let S=null;for(const d of X.lo?[1]:[1,-1]){const z=sysScore(X,j,d);if(z&&z.q.x&&pass(X,z,thr)&&sesOk(X,j))S=z}
+    if(!S||(A.length&&A[0].dir!==S.dir))continue;const r=riskAt(X,j);if(!(r>0))continue;
     const p={is:i,ts:X.t[i]+3600,dir:S.dir,r,w:1,R:0,s:S.s,sc:S,ag:A.length>0};
     if(i+1<X.n)sysOpen(p,X.o[i+1],X.t[i+1],X.ix[i+1]);else{sysOpen(p,X.c[i],p.ts,X.ix[i]);p.pend=true}
     A.push(p);
   }
-  T.sort((a,b)=>a.ts-b.ts);
-  return {T,open:A.find(p=>p.w===1)||null,safe:A.filter(p=>p.w<1)}; // open: risikonya masih penuh; safe: TP1 sudah kena, SL di harga masuk
+  L.sort((a,b)=>a.ts-b.ts);
+  return {T:L,open:A.find(p=>p.w===1)||null,safe:A.filter(p=>p.w<1)}; // open: risikonya masih penuh; safe: TP1 sudah kena, SL di harga masuk
 }
 function sysLive(p,fb,fee){ // posisi terbuka + candle yang sedang berjalan
   if(!p)return null;const q={...p};if(q.pend&&fb){sysOpen(q,fb.o,fb.t,q.k);q.pend=false}if(!q.pend&&fb)sysBar(q,fb.h,fb.l,fb.o,fb.c,fb.t,false,fee==null?.0011:fee);return q}
 function sysStat(T){let s=0,q=0,w=0,pk=0,dd=0;const cv=[0];for(const t of T){s+=t.R;q+=t.R*t.R;if(t.R>0)w++;pk=max(pk,s);dd=max(dd,pk-s);cv.push(s)}const k=T.length;return {k,w,wr:k?w/k:0,avg:k?s/k:0,tot:s,dd,cv}}
 function sysState(X,o){
-  o=o||{};const i=X.n-1,thr=o.thr||75,live=ok(o.live)?o.live:X.c[i],R=o.run||sysRun(X,o),D=X.D,k=X.ix[i]-1,a=D.atr[k],Q={1:sysScore(X,i,1),'-1':sysScore(X,i,-1)};
-  if(!Q[1])return null;
-  const tp=d=>{const p=Q[d].p;return p.d1+p.m20+p.m5+p.e200},W={},safe=(R.safe||[]).map(p=>sysLive(p,o.fb,o.fee)).filter(p=>!p.why),full=safe.length>1;
-  for(const d of X.lo?[1]:[1,-1]){const l5=d>0?X.h55[i]:X.l55[i],l12=d>0?X.h120[i]:X.l120[i],z5=sysScore(X,i,d,l5),z12=sysScore(X,i,d,l12),w=z5.s>=thr?{lv:l5,n:55,pot:z5.s}:z12.s>=thr?{lv:l12,n:120,pot:z12.s}:null;
-    if(w){w.dir=d;w.dist=d*(w.lv-live)/live;w.da=d*(w.lv-live)/a;w.r=(X.stk?1:.7)*a;if(!full&&(!safe.length||safe[0].dir===d))W[d]=w}}
+  o=o||{};const T=X.T,g=X.g,j=lastJ(X),thr=o.thr||75,live=ok(o.live)?o.live:X.c[X.n-1],Q={1:sysScore(X,j,1),'-1':sysScore(X,j,-1)};
+  if(!Q[1])return null;const R=o.run||sysRun(X,o),a=X.D.atr[dayOf(X,j)],r=riskAt(X,j);
+  const tp=d=>{const p=Q[d].p;return p.d1+p.m20+p.m5+p.e200},W={},safe=(R.safe||[]).map(p=>sysLive(p,o.fb,o.fee)).filter(p=>!p.why),full=g.ag?safe.length>1:safe.length>0;
+  for(const d of X.lo?[1]:[1,-1]){const l5=d>0?T.h55[j]:T.l55[j],l12=d>0?T.h120[j]:T.l120[j],z5=sysScore(X,j,d,l5),z12=g.own?null:sysScore(X,j,d,l12),w=pass(X,z5,thr)?{lv:l5,n:g.n1,pot:z5.s}:z12&&z12.s>=thr?{lv:l12,n:g.n2,pot:z12.s}:null;
+    if(w&&ok(w.lv)){w.dir=d;w.dist=d*(w.lv-live)/live;w.da=d*(w.lv-live)/a;w.r=r;if(!full&&(!safe.length||safe[0].dir===d))W[d]=w}}
   const wait=W[1]&&W[-1]?(tp(1)>=tp(-1)?W[1]:W[-1]):W[1]||W[-1]||null;
   const dir=wait?wait.dir:X.lo?1:tp(1)>=tp(-1)?1:-1,up=Q[1].p.d1,dn=Q[-1].p.d1,trend=up===20?1:dn===20?-1:0;
-  return {i,t:X.t[i],atr:a,Q,tp:{1:tp(1),'-1':tp(-1)},trend,dir,wait,open:sysLive(R.open,o.fb,o.fee),safe,full,T:R.T,live,thr};
+  return {i:X.n-1,j,tf:X.tf,t:T.t[j],end:X.t[X.T===X?j:T.z[j]]+3600,atr:a,Q,tp:{1:tp(1),'-1':tp(-1)},trend,dir,wait,open:sysLive(R.open,o.fb,o.fee),safe,full,T:R.T,live,thr};
 }
-return {sys:{RP,calc:sysCalc,score:sysScore,run:sysRun,live:sysLive,stat:sysStat,state:sysState,keep,isOpen,nextOpen,hot,nyp,hols},confirm,filters,rating,chartPats,calc,analyze,score,grade,plan,backtest,demo,fromClose,parse,pats,ok};
+return {sys:{RP,TG,calc:sysCalc,score:sysScore,run:sysRun,live:sysLive,stat:sysStat,state:sysState,keep,isEnd,nextClose,isOpen,nextOpen,hot,nyp,hols},confirm,filters,rating,chartPats,calc,analyze,score,grade,plan,backtest,demo,fromClose,parse,pats,ok};
 })();
 
 /* ===== Jadwal resmi berita ekonomi AS =====
@@ -940,7 +976,7 @@ const JDW=(()=>{
 b:`<p>Tidak ada indikator yang benar 80–90% terus-menerus. Yang membuat sebuah metode layak dipakai adalah <b>rata-rata hasil per trade</b> yang di atas nol setelah biaya, dihitung dari ratusan trade.</p>
 <p class="ex"><b>Rata-rata per trade</b> = (peluang untung × rata-rata untung) − (peluang rugi × rata-rata rugi).<br>Contoh: untung 40% dengan hasil 2R, rugi 60% sebesar 1R → 0,4×2 − 0,6×1 = <b>+0,2R</b>. Lebih sering rugi, tapi tetap menghasilkan.</p>
 <p>Cara mengetahuinya cuma satu: diuji pada data lama yang panjang, lalu dicek lagi pada tahun-tahun yang tidak dipakai saat membuat aturannya. Itu yang dilakukan untuk sistem Radar, dan hasilnya terbuka di halaman <a href="#backtest">Bukti uji</a>, termasuk tahun-tahun ruginya.</p>
-<ul><li><b>Arah</b> diambil dari grafik harian.</li><li><b>Waktu masuk</b> saat harga menembus titik tertinggi atau terendah beberapa hari terakhir di grafik 1 jam.</li><li><b>Stop loss</b> disesuaikan dengan gerak harian aset itu.</li><li><b>Target</b> dibiarkan jauh, supaya satu kemenangan bisa menutup beberapa kerugian.</li></ul>`,
+<ul><li><b>Arah</b> diambil dari grafik harian.</li><li><b>Waktu masuk</b> saat harga menembus titik tertinggi atau terendah beberapa hari terakhir, dihitung dari candle 1H, 4H, atau 1D sesuai timeframe yang Anda pilih.</li><li><b>Stop loss</b> disesuaikan dengan gerak aset itu di timeframe tersebut.</li><li><b>Target</b> dibiarkan jauh, supaya satu kemenangan bisa menutup beberapa kerugian.</li></ul>`,
 q:[{q:'Untung 40% dengan rasio untung:rugi 2:1. Rata-ratanya per trade?',o:['+0,2R','−0,2R','+0,8R'],a:0,e:'0,4×2 − 0,6×1 = +0,2R. Di bawah 50% tetap bisa menghasilkan kalau untungnya lebih besar dari ruginya.'},
 {q:'Cara terbaik menilai sebuah metode trading adalah…',o:['Melihat 5 trade terakhirnya','Mengujinya pada ratusan trade di data yang panjang','Melihat testimoni'],a:1,e:'Beberapa trade bisa kebetulan. Ratusan trade di banyak tahun jauh lebih sulit kebetulan.'}]},
 
@@ -1021,9 +1057,10 @@ q:[{q:'ADX 15 menandakan…',o:['Tren turun kuat','Pasar sideways/lemah','Tren n
 {t:'Analisa multi-timeframe',s:'Arah dari atas, timing dari bawah',
 svg:`<svg viewBox="0 0 320 130"><rect class="m" x="4" y="4" width="148" height="122" rx="8"/><rect class="m" x="168" y="4" width="148" height="122" rx="8"/><polyline class="u" points="16,110 50,82 70,92 108,58 128,68 146,40"/><polyline class="k" points="180,40 208,68 228,94 248,80 268,92 304,44"/><circle class="u" cx="268" cy="92" r="6"/><text x="16" y="24">Harian = arah</text><text x="180" y="24">1 jam = waktu</text><text x="236" y="118">entry</text></svg>`,
 b:`<p>Tentukan arah di grafik yang besar, cari waktu masuk di grafik yang lebih kecil.</p>
-<ul><li>Aturan umumnya: arah dari grafik yang jauh lebih besar, waktu masuk dari grafik yang lebih kecil. Radar memakai pasangan <b>harian + 1 jam</b>, karena pasangan itu yang diuji.</li>
+<ul><li>Aturan umumnya: arah dari grafik yang jauh lebih besar, waktu masuk dari grafik yang lebih kecil. Di Radar, arah selalu dibaca dari grafik harian.</li>
 <li>Di uji, tembusan 1 jam yang <b>searah</b> tren harian rata-rata +0,06R, sedangkan yang melawan hampir nol, alias impas. Karena itu arah harian selalu dicek lebih dulu.</li>
-<li>Radar memakai grafik <b>1 jam</b> untuk waktu masuk dan grafik <b>harian</b> untuk arah.</li></ul>`,
+<li><b>1H, 4H, dan 1D punya rencana sendiri-sendiri.</b> Makin besar timeframe-nya, makin jarang sinyalnya, makin lebar stop loss dan TP-nya, dan makin lama ditahan.</li>
+<li>Untuk satu aset, ikuti satu timeframe saja. Sinyal 1H dan 4H biasanya ikut gerakan yang sama, jadi mengambil dua-duanya berarti risikonya dobel.</li></ul>`,
 q:[{q:'Trader 1–2 trade/hari memakai H1 untuk entry. Arah tren sebaiknya dari…',o:['Grafik 5 menit','Grafik harian','Tidak perlu'],a:1,e:'Grafik harian memberi arah besar yang tidak mudah berubah karena gerakan kecil.'},
 {q:'Tembusan ke atas saat tren harian turun sebaiknya…',o:['Dibeli','Dilewati','Dibeli dengan leverage besar'],a:1,e:'Di uji, tembusan yang melawan arah harian hanya impas setelah biaya.'}]},
 
@@ -1089,7 +1126,7 @@ b:`<p>Timeframe = durasi satu candle. Makin besar, makin sedikit sinyal, tetapi 
 <li><b>Intraday</b>: 15 menit–1 jam. Posisi ditutup di hari yang sama.</li>
 <li><b>Swing</b>: 4 jam–harian. Posisi bertahan beberapa hari.</li>
 <li><b>Position</b>: mingguan. Mengikuti tren besar.</li></ul>
-<p>Untuk target 1–2 trade per hari, kombinasi paling seimbang: <b>arah dari 1D/4H, entry di 1H</b>. Di Radar, pilih timeframe di bar atas; arah tren besar dihitung otomatis.</p>
+<p>Untuk target 1–2 trade per hari, kombinasi paling seimbang: <b>arah dari 1D/4H, entry di 1H</b>. Di Radar, tombol 1H, 4H, dan 1D mengganti rencananya, jadi harga masuk, stop loss, dan TP ikut berubah. Tombol 15m hanya mengganti grafik.</p>
 <p class="ex">Jangan berpindah-pindah timeframe demi menemukan sinyal yang Anda inginkan. Itu bias konfirmasi.</p>`,
 q:[{q:'Trader yang menahan posisi 2–5 hari umumnya memakai timeframe…',o:['1 menit','4 jam–harian','Tick'],a:1,e:'Itu gaya swing trading.'},
 {q:'Kelebihan timeframe besar dibanding kecil adalah…',o:['Lebih banyak sinyal','Sinyal lebih bisa diandalkan','Tidak perlu stop loss'],a:1,e:'Noise jangka pendek tersaring.'}]},
@@ -1158,19 +1195,21 @@ b:`<ul><li><b>Tembus (breakout)</b>: masuk setelah candle ditutup lewat titik te
 <li><b>Retest</b>: menunggu harga kembali ke level yang baru ditembus.</li></ul>
 <p class="ex"><b>Hasil uji:</b> koreksi ke EMA 20 searah tren rata-rata rugi 0,15R. Memasang limit order untuk menunggu harga balik sedikit setelah tembus juga lebih jelek daripada langsung masuk. Seperempat sinyal langsung jalan tanpa sempat balik, dan justru itu yang terbaik: rata-rata +0,9R. Yang sempat balik rata-rata −0,1R.</p>
 <p>Tembusan tanpa melihat tren harian rata-rata rugi 0,10R setelah biaya, jadi arah harian itu syarat wajib.</p>`,
-q:[{q:'Cara masuk yang dipakai sinyal Radar adalah…',o:['Tembus level searah tren harian','Menebak puncak','Beli saat RSI rendah'],a:0,e:'Candle 1 jam harus ditutup lewat titik tertinggi atau terendah beberapa hari, searah tren harian.'},
+q:[{q:'Cara masuk yang dipakai sinyal Radar adalah…',o:['Tembus level searah tren harian','Menebak puncak','Beli saat RSI rendah'],a:0,e:'Candle harus ditutup lewat titik tertinggi atau terendah beberapa hari terakhir, searah tren harian.'},
 {q:'Setelah sinyal muncul, menunggu harga turun dulu…',o:['Selalu lebih untung','Sering membuat Anda ketinggalan trade terbaik','Wajib'],a:1,e:'Di uji, trade yang langsung jalan tanpa sempat balik justru yang hasilnya paling bagus.'}]},
 
 skor:{t:'Cara kerja sistem Radar',s:'Ikut tren saat harga menembus',
-b:`<p>Aturannya cuma empat:</p>
+b:`<p>Aturannya cuma empat. Angka di bawah ini untuk 1H; bedanya dengan 4H dan 1D ada di tabel paling bawah.</p>
 <ol><li><b>Arah dari grafik harian.</b> Tren naik: hanya cari beli. Tren turun: hanya cari jual. Khusus emas, saham AS, dan Bitcoin, hanya beli.</li>
 <li><b>Masuk saat tembus.</b> Candle 1 jam ditutup di atas titik tertinggi (atau di bawah titik terendah) sekitar 2 sampai 5 hari terakhir (untuk saham satuan, 8 sampai 17 hari bursa).</li>
 <li><b>Stop loss sekitar 0,7× gerak harian</b> rata-rata aset itu, 1× untuk saham AS.</li>
 <li><b>Tutup sepertiga di TP 1, geser stop loss ke harga masuk,</b> sisanya ke TP 2. TP 1 dibuat dekat, sejauh stop loss, supaya pas untuk 1–2 trade per hari. Sisanya paling lama 10 hari.</li></ol>
 <p>Setiap tembusan dicek dengan delapan syarat dan diberi nilai 0–100. Emas, saham AS, dan Bitcoin lolos mulai 75. Perak dan minyak harus 90, karena tembusan biasa di sana tidak menghasilkan.</p>
 <table class="mini"><tr><td>Tren harian searah</td><td>20</td></tr><tr><td>Dorongan sebulan terakhir</td><td>10</td></tr><tr><td>Dorongan seminggu terakhir</td><td>5</td></tr><tr><td>Di sisi yang benar dari rata-rata 200 jam</td><td>5</td></tr><tr><td>Tembus titik ±2 hari (20) atau ±5 hari (30)</td><td>30</td></tr><tr><td>Candle penutup kuat</td><td>10</td></tr><tr><td>Volume di atas biasa</td><td>10</td></tr><tr><td>Muncul di jam ramai</td><td>10</td></tr></table>
-<p>Setelah TP 1 kena, aset yang sama boleh memberi satu <b>sinyal lanjutan</b>. Hasil ujinya lebih lemah, jadi ukurannya dipotong setengah.</p>
-<p class="ex">Nilai itu hanya menentukan lolos atau tidak. Di atas batasnya, nilai yang lebih tinggi tidak terbukti lebih bagus. Di uji 2010–2026, 5–6 dari 10 sinyal untung dan rata-ratanya +0,13R setelah biaya.</p>`,
+<p>Setelah TP 1 kena, aset yang sama boleh memberi satu <b>sinyal lanjutan</b> (hanya di 1H). Hasil ujinya lebih lemah, jadi ukurannya dipotong setengah.</p>
+<table class="mini"><tr><td><b>Timeframe</b></td><td><b>Tembus titik</b></td><td><b>Stop loss</b></td><td><b>Paling lama</b></td></tr><tr><td>1H</td><td>2–5 hari terakhir</td><td>0,7× gerak harian</td><td>10 hari</td></tr><tr><td>4H</td><td>9–20 hari terakhir</td><td>3× gerak candle 4 jam</td><td>10 hari</td></tr><tr><td>1D</td><td>20 hari terakhir</td><td>2× gerak harian</td><td>30 hari</td></tr></table>
+<p>4H memakai delapan syarat yang sama, dihitung dari candle 4 jam. 1D lebih sederhana: tren harian harus searah, lalu candle harian ditutup lewat titik 20 hari. TP 1 selalu sejauh stop loss, dan TP 2 empat kali lipatnya.</p>
+<p class="ex">Nilai itu hanya menentukan lolos atau tidak. Di atas batasnya, nilai yang lebih tinggi tidak terbukti lebih bagus. Di uji 2010–2026, 5–6 dari 10 sinyal 1H untung dan rata-ratanya +0,13R setelah biaya. 4H +0,18R dan 1D +0,23R, dengan sinyal yang lebih jarang.</p>`,
 q:[{q:'Kapan sinyal beli muncul?',o:['Saat harga turun banyak','Saat candle 1 jam ditutup di atas titik tertinggi beberapa hari, dan tren harian naik','Saat RSI di bawah 30'],a:1,e:'Dua syarat sekaligus: arah harian naik dan levelnya tembus.'},
 {q:'Untuk emas, saham AS, dan Bitcoin, sistem ini…',o:['Hanya beli','Hanya jual','Beli dan jual'],a:0,e:'Harga ketiganya cenderung naik dalam jangka panjang, dan rata-rata posisi jual di sana rugi di uji.'}]},
 
@@ -1295,7 +1334,7 @@ const GLOSS=[
 ['Golden zone','Area Fibonacci 50–61,8%, zona pullback favorit.'],
 ['Sinyal lanjutan','Sinyal kedua di aset yang sama, muncul setelah TP 1 sinyal pertamanya kena. Hasil ujinya lebih lemah, jadi ukurannya dipotong setengah.'],
 ['R','Jarak risiko: selisih harga masuk dan stop loss. Kena stop loss = −1R, TP 1 = 1R, TP 2 = 4R.'],
-['Tembus','Candle 1 jam ditutup di luar titik tertinggi atau terendah beberapa hari terakhir.'],
+['Tembus','Candle (1 jam, 4 jam, atau harian, sesuai timeframe yang dipilih) ditutup di luar titik tertinggi atau terendah beberapa hari terakhir.'],
 ['Higher high / higher low','Puncak dan lembah yang makin tinggi; ciri uptrend.'],
 ['Konfluensi','Beberapa faktor analisa yang menunjuk ke arah sama pada saat sama.'],
 ['Leverage','Perbandingan nilai posisi terhadap margin.'],
@@ -1366,8 +1405,15 @@ const thrOf=a=>a&&(a.id==='xag'||a.id==='wti'||a.id==='brent')?90:75;
 const EV={xau:{n:547,w:.547,a:.062,nr:204,ar:.083,y:'2010–2025',t:'cukup'},xag:{n:236,w:.496,a:-.018,nr:63,ar:-.329,y:'2011–2023',t:'lemah'},wti:{n:345,w:.58,a:.129,nr:0,ar:0,y:'2010–2020',t:'cukup'},brent:{n:276,w:.522,a:-.036,nr:80,ar:-.17,y:'2013–2023',t:'lemah'},
  spx:{n:321,w:.57,a:.01,nr:60,ar:.045,y:'2010–2023',t:'lemah'},ndx:{n:351,w:.547,a:.094,nr:57,ar:.215,y:'2010–2023',t:'cukup'},aapl:{n:149,w:.591,a:.281,nr:51,ar:.156,y:'2017–2023',t:'kecil'},tsla:{n:132,w:.583,a:.4,nr:49,ar:.338,y:'2017–2023',t:'kecil'},
  nvda:{n:199,w:.53,a:.157,nr:63,ar:.326,y:'2010–2026',t:'cukup',d:1},btc:{n:640,w:.561,a:.282,nr:272,ar:.092,y:'2015–2026',t:'bagus'}};
-const evT=id=>EV[id]?EV[id].t:'baru',TIER={bagus:3,kecil:2.6,cukup:2,baru:1,lemah:1},EVL={bagus:'Bukti bagus',kecil:'Bagus, tapi sampelnya kecil',cukup:'Bukti cukup',lemah:'Bukti lemah',baru:'Belum diuji sendiri'};
-const isWeak=id=>TIER[evT(id)]<2,riskMul=id=>isWeak(id)?.5:1;
+/* 4H dan 1D: aturan sendiri, diuji dengan mesin yang sama. d:1 = data harian 2008-2026 */
+const EVT={'1h':EV,
+ '4h':{xau:{n:168,w:.583,a:.163,nr:58,ar:.207,y:'2010–2025',t:'cukup'},xag:{n:83,w:.554,a:.088,nr:20,ar:-.049,y:'2011–2023',t:'lemah',k:'untungnya tipis, dan sejak 2021 rugi'},wti:{n:131,w:.611,a:.218,nr:0,ar:0,y:'2010–2020',t:'cukup'},brent:{n:103,w:.534,a:.003,nr:27,ar:-.242,y:'2013–2023',t:'lemah'},spx:{n:153,w:.588,a:.045,nr:26,ar:.115,y:'2010–2023',t:'lemah',k:'hasilnya hampir impas'},ndx:{n:162,w:.556,a:.078,nr:27,ar:.08,y:'2010–2023',t:'cukup'},aapl:{n:58,w:.621,a:.382,nr:20,ar:.421,y:'2017–2023',t:'kecil'},tsla:{n:43,w:.581,a:.436,nr:15,ar:.382,y:'2017–2023',t:'kecil'},btc:{n:190,w:.595,a:.411,nr:88,ar:.049,y:'2015–2026',t:'cukup'}},
+ '1d':{xau:{n:66,w:.606,a:.337,nr:26,ar:.283,y:'2010–2025',t:'kecil'},xag:{n:89,w:.483,a:-.103,nr:20,ar:-.317,y:'2011–2023',t:'lemah'},wti:{n:76,w:.592,a:.106,nr:0,ar:0,y:'2010–2020',t:'cukup'},brent:{n:77,w:.636,a:.222,nr:19,ar:.277,y:'2013–2023',t:'kecil'},spx:{n:78,w:.59,a:.126,nr:15,ar:.014,y:'2010–2023',t:'lemah',k:'sejak 2021 hampir impas'},ndx:{n:78,w:.59,a:.231,nr:13,ar:.187,y:'2010–2023',t:'kecil'},aapl:{n:96,w:.656,a:.608,nr:27,ar:.422,y:'2008–2026',t:'bagus',d:1},tsla:{n:80,w:.563,a:.449,nr:30,ar:-.119,y:'2010–2026',t:'lemah',d:1,k:'dulu untung besar, tapi sejak 2021 rugi'},nvda:{n:98,w:.653,a:.401,nr:34,ar:.582,y:'2008–2026',t:'bagus',d:1},btc:{n:94,w:.585,a:.575,nr:36,ar:.345,y:'2015–2026',t:'bagus'}}};
+/* timeframe rencana. 15m hanya untuk melihat grafik, rencananya ikut 1H */
+const PTF=['1h','4h','1d'],pTF=()=>PTF.includes(S.tf)?S.tf:'1h';
+const TI={'1h':{l:'1H',cd:'candle 1 jam',hold:'sekitar 3 hari',wk:'4–5 kali seminggu',life:6,days:10,sl:'1,6%'},'4h':{l:'4H',cd:'candle 4 jam',hold:'sekitar 1 minggu',wk:'1–2 kali seminggu',life:12,days:10,sl:'2,4%'},'1d':{l:'1D',cd:'candle harian',hold:'2–3 minggu',wk:'sekitar sekali seminggu',life:24,days:30,sl:'4,5%'}};
+const evOf=(id,tf)=>EVT[tf||pTF()][id],evT=(id,tf)=>{const e=evOf(id,tf);return e?e.t:'baru'},TIER={bagus:3,kecil:2.6,cukup:2,baru:1,lemah:1},EVL={bagus:'Bukti bagus',kecil:'Bagus, tapi sampelnya kecil',cukup:'Bukti cukup',lemah:'Bukti lemah',baru:'Belum diuji sendiri'};
+const isWeak=(id,tf)=>TIER[evT(id,tf)]<2,riskMul=(id,tf)=>isWeak(id,tf)?.5:1;
 const TFS={'15m':{bn:'15m',hl:'15m',td:'15min',sec:900,lab:'15m',d:96},'1h':{bn:'1h',hl:'1h',td:'1h',sec:3600,lab:'1H',d:24},'4h':{bn:'4h',hl:'4h',td:'4h',sec:14400,lab:'4H',d:6},'1d':{bn:'1d',hl:'1d',td:'1day',sec:86400,lab:'1D',d:1}};
 const TFL=Object.keys(TFS);
 const DEF={v:3,cur:'xau',tf:'1h',acct:1000,risk:1,maxT:2,maxL:2,fee:0.0011,bt:'xau',det:0,tip:1,ovl:{ema:0,bb:0,st:0,vwap:0,sr:1,fib:0,piv:0,sig:1,plan:1,ichi:0,vp:0,smc:0},sub:'rsi',btab:'sum',ac:'les',les:0,alA:1,snd:1,sort:{k:'k',d:-1}};
@@ -1447,6 +1493,7 @@ async function load(a,tf,limit){
 }
 /* =============== riwayat 1 jam per aset (dasar semua sinyal) =============== */
 const WANT=4950,H1={},SY={};
+const syk=(id,tf)=>tf==='1h'?id:id+'|'+tf,syOf=(id,tf)=>SY[syk(id,tf||pTF())],syDel=id=>PTF.forEach(tf=>delete SY[syk(id,tf)]);
 const idb=(()=>{let p=null;const open=()=>p||(p=new Promise((res,rej)=>{let done=0;setTimeout(()=>{if(!done)rej(new Error('idb'))},2000);try{const q=indexedDB.open('radartrading',1);q.onupgradeneeded=()=>q.result.createObjectStore('h1');q.onsuccess=()=>{done=1;res(q.result)};q.onerror=()=>{done=1;rej(q.error)}}catch(e){done=1;rej(e)}}));
   return {async get(k){try{const d=await open();return await new Promise(r=>{const q=d.transaction('h1').objectStore('h1').get(k);q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)})}catch(e){return null}},
     async set(k,v){try{const d=await open();await new Promise(r=>{const t=d.transaction('h1','readwrite');t.objectStore('h1').put(v,k);t.oncomplete=t.onerror=t.onabort=()=>r()})}catch(e){}},
@@ -1473,17 +1520,20 @@ async function loadH1(id,force){
 }
 /* hitung ulang sinyal hanya saat ada candle 1 jam baru; harga berjalan cukup memperbarui posisi */
 function sysUp(id){
-  const h=H1[id],a=find(id);if(!h||!h.R||!a)return null;const R=h.R,n=R.t.length,now=Date.now()/1000,form=h.src!=='up'&&R.ct[n-1]>now,m=form?n-1:n,c=cls(a),thr=thrOf(a),k=[R.t[m-1],m,thr,S.fee,h.sym].join('|');let y=SY[id];
-  if(!y||y.k!==k){const B={};for(const q of ['t','o','h','l','c','v'])B[q]=R[q].slice(0,m);let X=null;try{X=E.sys.calc(B,c,LO(a))}catch(e){}
-    y=SY[id]={k,X,thr,run:X?E.sys.run(X,{thr,fee:S.fee}):null}}
-  y.fb=form&&E.sys.keep(R.t[n-1],c)?{o:R.o[n-1],h:R.h[n-1],l:R.l[n-1],c:R.c[n-1],t:R.t[n-1]}:null;y.last=R.c[n-1];y.st=null;return y;
+  const h=H1[id],a=find(id);if(!h||!h.R||!a)return null;const R=h.R,n=R.t.length,now=Date.now()/1000,form=h.src!=='up'&&R.ct[n-1]>now,m=form?n-1:n,c=cls(a),thr=thrOf(a),k=[R.t[m-1],m,thr,S.fee,h.sym].join('|');
+  const fb=form&&E.sys.keep(R.t[n-1],c)?{o:R.o[n-1],h:R.h[n-1],l:R.l[n-1],c:R.c[n-1],t:R.t[n-1]}:null;let B=null;
+  for(const tf of PTF){const q=syk(id,tf);let y=SY[q]; // 1H, 4H, dan 1D dihitung sendiri-sendiri dari riwayat yang sama
+    if(!y||y.k!==k){if(!B){B={};for(const f of ['t','o','h','l','c','v'])B[f]=R[f].slice(0,m)}let X=null;try{X=E.sys.calc(B,c,LO(a),tf)}catch(e){}
+      y=SY[q]={k,X,thr,run:X?E.sys.run(X,{thr,fee:S.fee}):null}}
+    y.fb=fb;y.last=R.c[n-1];y.st=null}
+  return SY[id];
 }
-function stOf(id){const y=SY[id];if(!y||!y.X)return null;const px=price(id);if(!y.st||y.px!==px){y.px=px;y.st=E.sys.state(y.X,{thr:y.thr,fee:S.fee,run:y.run,live:ok(px)?px:y.last,fb:y.fb})}return y.st}
+function stOf(id,tf){const y=syOf(id,tf);if(!y||!y.X)return null;const px=price(id);if(!y.st||y.px!==px){y.px=px;y.st=E.sys.state(y.X,{thr:y.thr,fee:S.fee,run:y.run,live:ok(px)?px:y.last,fb:y.fb})}return y.st}
 const resys=()=>{for(const a of all())sysUp(a.id)};
 
 /* =============== keputusan per aset, dalam bahasa sehari-hari =============== */
-const HR=3600,FRESH=6*HR;
-const spanT=(c,n)=>c==='s'?(n===120?'17 hari bursa':'8 hari bursa'):n===120?'5 hari':c==='c'?'2 hari':'2–3 hari';
+const HR=3600,FRESH=tf=>TI[tf].life*HR;
+const spanT=(c,n,tf)=>tf==='1d'?(c==='c'?'20 hari':'20 hari bursa'):tf==='4h'?(c==='s'?(n===120?'2–3 bulan':'sebulan'):n===120?(c==='c'?'20 hari':'20 hari bursa'):c==='c'?'9 hari':'9 hari bursa'):c==='s'?(n===120?'17 hari bursa':'8 hari bursa'):n===120?'5 hari':c==='c'?'2 hari':'2–3 hari';
 const BJ=d=>d>0?'BELI':'JUAL',bj=d=>d>0?'beli':'jual';
 const hmS=t=>new Date(t*1000).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
 const dyS=t=>{const d=new Date(t*1000),q=new Date(),z=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),k=Math.round((z(d)-z(q))/864e5);return k===0?'hari ini':k===-1?'kemarin':k===1?'besok':d.toLocaleDateString('id-ID',{weekday:'long',...(Math.abs(k)>6?{day:'numeric',month:'short'}:{})})};
@@ -1492,15 +1542,17 @@ const dhS=t=>{const d=dyS(t);return (d==='hari ini'?'':d+' ')+hmS(t)};
 const RP=E.sys.RP,nowR=(o,px)=>{const m=o.dir*(px-o.e)/o.r;return o.w<1?RP.f1*RP.p1+(1-RP.f1)*m:m},TP2R=RP.f1*RP.p1+(1-RP.f1)*RP.p2;
 const rT=r=>(r>0?'+':r<0?'−':'')+F(Math.abs(r),1)+'R';
 /* k: buy/sell sinyal segar, open sinyal menunggu pasar buka, run sinyal sudah jalan, wait menunggu tembusan, none belum menarik, load, err */
-function advice(id){
-  const a=find(id),h=H1[id],y=SY[id];
+function advice(id,tf){
+  tf=tf||pTF();const v=advice0(id,tf);v.tf=tf;return v}
+function advice0(id,tf){
+  const a=find(id),h=H1[id],y=syOf(id,tf);
   if(!y||!y.X){if(h&&h.err&&!h.R)return {k:'err',msg:h.err};if(h&&h.R&&y&&!y.X)return {k:'err',msg:'Riwayat harganya belum cukup panjang (butuh sekitar 3 bulan data per jam).'};return {k:'load'}}
-  const st=stOf(id);if(!st)return {k:'err',msg:'Riwayat harganya belum cukup panjang (butuh sekitar 3 bulan data per jam).'};
-  const c=cls(a),now=Date.now()/1000,mk=E.sys.isOpen(now,c),px=st.live,o=st.open,base={a,st,c,mk,px,dir:st.dir,safe:st.safe[0]||null};
+  const st=stOf(id,tf);if(!st)return {k:'err',msg:'Riwayat harganya belum cukup panjang (butuh sekitar 3 bulan data per jam).'};
+  const c=cls(a),now=Date.now()/1000,mk=E.sys.isOpen(now,c),px=st.live,one=tf!=='1h',o=st.open||(one&&st.safe[0])||null,fr=FRESH(tf),base={a,st,c,mk,px,dir:st.dir,safe:one?null:st.safe[0]||null};
   if(o&&!o.why){const mv=o.dir*(px-o.e)/o.r,age=now-Math.max(o.ts,o.t),far=o.dir>0?o.e+.25*o.r:o.e-.25*o.r;
-    const b={...base,o,mv,dir:o.dir,till:Math.max(o.ts,o.t)+FRESH,far};
+    const b={...base,o,mv,dir:o.dir,till:Math.max(o.ts,o.t)+fr,far};
     const en=mk||(c==='i'&&E.sys.isOpen(now,'m')); // indeks diuji masuk langsung, juga di luar jam bursa New York
-    if(o.w===1&&mv<=.25&&mv>-.6){if(en&&age<=FRESH)return {...b,mk:en,k:o.dir>0?'buy':'sell'};if(!en&&(o.pend||age<=FRESH))return {...b,k:'open',at:E.sys.nextOpen(now,c)}}
+    if(o.w===1&&mv<=.25&&mv>-.6){if(en&&age<=fr)return {...b,mk:en,k:o.dir>0?'buy':'sell'};if(!en&&(o.pend||age<=fr))return {...b,k:'open',at:E.sys.nextOpen(now,c)}}
     return {...b,k:'run'}}
   const L=st.T.length?st.T[st.T.length-1]:null,just=o&&o.why?o:L;
   if(st.wait)return {...base,k:'wait',w:st.wait,dir:st.wait.dir,just};
@@ -1513,21 +1565,25 @@ function trendT(st){return st.trend>0?['Naik','up']:st.trend<0?['Turun','dn']:['
 /* semua sinyal aktif ditampilkan lengkap. top: yang paling layak didahulukan, sebanyak jatah ideal per hari dan satu per kelompok yang geraknya mirip.
    more: sinyal aktif lainnya. weak: tetap dihitung, tapi hasil ujinya lemah, jadi cukup di daftar */
 function picks(){
-  const L=all().map(a=>({a,v:advice(a.id)})),n=b=>b?1:0,sg=L.filter(x=>isSig(x.v)).sort((x,y)=>(n(y.v.mk)-n(x.v.mk))||(n(x.a.g==='Kripto')-n(y.a.g==='Kripto'))||(n(x.v.o.ag)-n(y.v.o.ag))||(TIER[evT(y.a.id)]-TIER[evT(x.a.id)])||(y.v.o.ts-x.v.o.ts)),top=[],more=[],weak=[];
-  for(const x of sg){if(isWeak(x.a.id)){weak.push(x);continue}const m=[...top,...more].find(p=>fam(p.a)===fam(x.a));if(m)more.push({...x,twin:m.a});else if(top.length>=Math.max(1,S.maxT))more.push(x);else top.push(x)}
+  const L=all().map(a=>({a,v:advice(a.id)})),n=b=>b?1:0,sg=L.filter(x=>isSig(x.v)).sort((x,y)=>(n(y.v.mk)-n(x.v.mk))||(n(x.a.g==='Kripto')-n(y.a.g==='Kripto'))||(n(x.v.o.ag)-n(y.v.o.ag))||(TIER[evT(y.a.id,y.v.tf)]-TIER[evT(x.a.id,x.v.tf)])||(y.v.o.ts-x.v.o.ts)),top=[],more=[],weak=[];
+  for(const x of sg){if(isWeak(x.a.id,x.v.tf)){weak.push(x);continue}const m=[...top,...more].find(p=>fam(p.a)===fam(x.a));if(m)more.push({...x,twin:m.a});else if(top.length>=Math.max(1,S.maxT))more.push(x);else top.push(x)}
   return {L,top,more,weak};
 }
+/* sinyal segar di timeframe yang sedang tidak dibuka */
+function elsewhere(){const r=[];for(const tf of PTF)if(tf!==pTF())for(const a of all()){const v=advice(a.id,tf);if(isSig(v)&&!isWeak(a.id,tf))r.push({a,v,tf})}return r}
+/* posisi searah di aset yang sama dari timeframe lain */
+const dobel=v=>v.o?PTF.filter(tf=>{if(tf===v.tf)return false;const w=advice(v.a.id,tf),d=v.o.dir;return !!(w.o&&!w.o.why&&w.o.dir===d||w.safe&&w.safe.dir===d)}):[];
 /* kalimat penjelas */
-function whyNow(v){const o=v.o,q=o.sc.q,n=o.sc.p.brk===30?120:55,ex=[];if(o.sc.p.vol>=7)ex.push('volume di atas biasa');if(o.sc.p.clv>=6)ex.push('candle penutupnya kuat');
-  return `Harga menembus titik ${o.dir>0?'tertinggi':'terendah'} ${spanT(v.c,n)} terakhir, searah dengan tren harian yang ${o.dir>0?'naik':'turun'}${ex.length?', '+ex.join(' dan '):''}.`}
-function noneT(v){const st=v.st;if(st.full)return 'Dua sinyal sebelumnya masih jalan dan sudah aman. Tunggu salah satunya selesai.';if(LO(v.a))return st.trend<0?`Arah hariannya turun. Untuk ${v.a.g==='Saham AS'?'saham AS':lc(v.a.name)}, sistem ini hanya BELI.`:'Arah hariannya belum cukup kuat untuk beli.';return 'Arah hariannya belum jelas, jadi tembusan apa pun belum cukup kuat.'}
+function whyNow(v){const o=v.o,q=o.sc.q,n=o.sc.p.brk===30?120:55,ex=[];if(v.tf==='1d')return `Candle harian ditutup ${o.dir>0?'di atas titik tertinggi':'di bawah titik terendah'} ${spanT(v.c,20,'1d')} terakhir, searah dengan tren harian yang ${o.dir>0?'naik':'turun'}.`;if(o.sc.p.vol>=7)ex.push('volume di atas biasa');if(o.sc.p.clv>=6)ex.push('candle penutupnya kuat');
+  return `Harga menembus titik ${o.dir>0?'tertinggi':'terendah'} ${spanT(v.c,n,v.tf)} terakhir, searah dengan tren harian yang ${o.dir>0?'naik':'turun'}${ex.length?', '+ex.join(' dan '):''}.`}
+function noneT(v){const st=v.st;if(st.full&&v.tf==='1h')return 'Dua sinyal sebelumnya masih jalan dan sudah aman. Tunggu salah satunya selesai.';if(LO(v.a))return st.trend<0?`Arah hariannya turun. Untuk ${v.a.g==='Saham AS'?'saham AS':lc(v.a.name)}, sistem ini hanya BELI.`:'Arah hariannya belum cukup kuat untuk beli.';return 'Arah hariannya belum jelas, jadi tembusan apa pun belum cukup kuat.'}
 function planOf(v){ // angka rencana: posisi sistem kalau ada sinyal, atau perkiraan kalau menunggu tembusan
-  if(v.o)return {dir:v.o.dir,e:v.o.e,sl:v.o.sl0,tp1:v.o.tp1,tp2:v.o.tp2,r:v.o.r,real:1,ag:v.o.ag};
-  if(v.k==='wait'){const w=v.w,d=w.dir;return {dir:d,e:w.lv,sl:w.lv-d*w.r,tp1:w.lv+d*RP.p1*w.r,tp2:w.lv+d*RP.p2*w.r,r:w.r,real:0,ag:!!v.safe}}return null}
-function sizeOf(id,p){const m=p.ag?.5:riskMul(id),ra=S.acct*S.risk/100*m,mx=S.maxL||2;let u=ra/p.r,cap=false;if(u*p.e/S.acct>mx){u=mx*S.acct/p.e;cap=true}
+  if(v.o)return {dir:v.o.dir,e:v.o.e,sl:v.o.sl0,tp1:v.o.tp1,tp2:v.o.tp2,r:v.o.r,real:1,ag:v.o.ag,tf:v.tf};
+  if(v.k==='wait'){const w=v.w,d=w.dir,nw=w.dist<0,e=nw?v.px:w.lv;return {dir:d,e,sl:e-d*w.r,tp1:e+d*RP.p1*w.r,tp2:e+d*RP.p2*w.r,r:w.r,real:0,now:nw,ag:!!v.safe,tf:v.tf}}return null}
+function sizeOf(id,p){const m=p.ag?.5:riskMul(id,p.tf),ra=S.acct*S.risk/100*m,mx=S.maxL||2;let u=ra/p.r,cap=false;if(u*p.e/S.acct>mx){u=mx*S.acct/p.e;cap=true}
   const r=u*p.r;return {u,u1:u*RP.f1,ra:r,g1:r*RP.f1*RP.p1,g2:r*TP2R,nt:u*p.e,fee:u*p.e*S.fee,lev:u*p.e/S.acct,cap,half:m<1}}
 /* kenapa ukurannya dipotong setengah */
-const halfWhy=(a,p)=>p.ag?'hasil uji sinyal lanjutan lebih lemah':evT(a.id)==='baru'?`${a.name} belum diuji sendiri, dan di 28 saham AS yang diuji hasilnya hampir impas`:`hasil uji di ${a.name} lemah`;
+const halfWhy=(a,p)=>p.ag?'hasil uji sinyal lanjutan lebih lemah':evT(a.id,p.tf)==='baru'?`${a.name} belum diuji sendiri${p.tf==='1h'?', dan di 28 saham AS yang diuji hasilnya hampir impas':' di '+TI[p.tf].l}`:`hasil uji ${a.name} di ${TI[p.tf].l} lemah`;
 /* sinyal lama yang TP 1-nya sudah kena */
 const safeT=v=>v.safe?`Sinyal ${bj(v.safe.dir)} ${dhS(v.safe.t)} sudah kena TP 1 dan stop loss-nya di harga masuk, sekarang ${rT(nowR(v.safe,v.px))}.`:'';
 /* =============== data grafik & indikator (aset yang sedang dibuka) =============== */
@@ -1631,7 +1687,7 @@ function vis(){const o=OV();if(!ch)return;[S20,S50,S200].forEach(s=>s.applyOptio
 const barAt=(T,t)=>{let l=0,r=T.length;while(l<r){const m=(l+r)>>1;if(T[m]<=t)l=m+1;else r=m}return l-1};
 function markers(d){
   if(!ch)return;const o=OV();if((!o.sig&&!o.smc)||!d||!d.I){cs.setMarkers([]);return}
-  const Q=d.raw.t,T=Q.map(t=>tShift(d,t)),mk=[],y=SY[d.id],sec=TFS[d.tf].sec;
+  const Q=d.raw.t,T=Q.map(t=>tShift(d,t)),mk=[],y=syOf(d.id),sec=TFS[d.tf].sec;
   if(o.smc){const I=d.I;for(const e of I.evts.filter(e=>e.i>=I.n-160).slice(-14))if(T[e.i]!=null)mk.push({time:T[e.i],position:e.d>0?'belowBar':'aboveBar',color:e.t==='Sweep'?th.e50:e.d>0?th.up:th.dn,shape:'circle',size:.6,text:e.t})}
   if(o.sig&&y&&y.run&&d.src!=='up'){const st=stOf(d.id),L=[...y.run.T];if(st&&st.open)L.push(st.open);
     for(const t of L){const i=barAt(Q,t.t);if(i<0||t.t-Q[i]>=sec*3)continue;const dn=!!t.why;mk.push({time:T[i],position:t.dir>0?'belowBar':'aboveBar',color:!dn?th.ink:t.R>0?th.up:th.dn,shape:t.dir>0?'arrowUp':'arrowDown',text:BJ(t.dir)+(dn?' '+rT(t.R):'')})}}
@@ -1644,7 +1700,7 @@ function lines(d,only){
   clearPL('plan');XR=[];
   if(o.plan){const v=advice(d.id),L=(p,t,c,s,w)=>addPL('plan',t,p,c,s,w);
     if(v.o){const q=v.o;L(q.e,'Masuk',th.ink,0);L(q.sl,q.w<1?'SL (impas)':'SL',th.dn,0,2);if(q.w===1)L(q.tp1,'TP1',th.up,2);L(q.tp2,'TP2',th.up,0,2);XR=[q.sl,q.w===1?q.tp1:q.tp2]}
-    else if(v.k==='wait'){L(v.w.lv,'Tembus = '+BJ(v.w.dir),v.w.dir>0?th.up:th.dn,0,2);XR=[v.w.lv]}}
+    else if(v.k==='wait'){const q=planOf(v);L(v.w.lv,'Tembus = '+BJ(v.w.dir),v.w.dir>0?th.up:th.dn,0,2);L(q.sl,'SL nanti',th.dn,2);L(q.tp1,'TP1 nanti',th.up,2);L(q.tp2,'TP2 nanti',th.up,2);XR=[v.w.lv,q.sl,q.tp1]}}
   if(only)return;
   clearPL('sr');clearPL('fib');clearPL('piv');clearPL('vp');clearPL('smc');
   {const I=d.I,j=I.n-1,cc=d.live;if(o.vp&&ok(I.poc[j])){addPL('vp','POC',I.poc[j],th.e50,0,2);addPL('vp','VAH',I.vah[j],th.e50,2);addPL('vp','VAL',I.val[j],th.e50,2)}
@@ -1681,33 +1737,33 @@ function renderAsset(){
   $('aSym').textContent=sd&&sd.src!=='up'?sd.sym:a?a.sym:'';$('aSrc').textContent=sd?srcName(sd):'';$('aSrc').className='src '+(sd?(sd.src==='up'?'csv':'ok'):'');$('aMk').hidden=!a||uOpen(a);
   renderSide();
   if(!d||!d.A){drawChart(null);$('aMeta').textContent=d&&d.err?'Grafik gagal dimuat: '+d.err:h&&h.err&&!h.R?'Gagal memuat: '+h.err:'Memuat harga…';$('btBody').innerHTML='';return}
-  $('aMeta').textContent=`Waktu di grafik: ${d.I.intraday?tzLab():'UTC (harian)'}. ${S.tf==='1h'?'Panah = sinyal sistem yang lalu beserta hasilnya.':'Sinyal selalu dihitung dari grafik 1 jam; timeframe lain untuk melihat gambaran.'}`;
+  $('aMeta').textContent=`Waktu di grafik: ${d.I.intraday?tzLab():'UTC (harian)'}. ${S.tf==='15m'?'15m hanya untuk melihat grafik, rencananya memakai 1H.':`Panah = sinyal ${TI[pTF()].l} yang lalu beserta hasilnya.`}`;
   drawChart(d);if(S.det)renderBtab();
 }
-function renderSide(){const v=advice(S.cur);renderDec(v);renderPlan(v);renderWhy(v);renderEv(v);status()}
+function renderSide(){const v=advice(S.cur);renderDec(v);renderPlan(v);renderCmp();renderWhy(v);renderEv(v);status()}
 /* satu keputusan: warna, judul, ringkasan, penjelasan */
 const agT=v=>`<b>Sinyal lanjutan.</b> Kalau Anda masih memegang posisi ${bj(v.o.dir)}${v.safe?' dari '+dhS(v.safe.t):' yang lama'}, tidak perlu masuk lagi.`;
-function decide(v){const D=decide0(v);if(!isSig(v)||!isWeak(v.a.id))return D; // sinyal di aset yang tidak terbukti: jangan tampil sebagai ajakan
-  return {c:'W',t:'LEBIH BAIK LEWATI',s:`Ada sinyal ${bj(v.o.dir)}, tapi ${evT(v.a.id)==='baru'?v.a.name+' belum diuji sendiri':'hasil uji di '+v.a.name+' lemah'}`,p:[...D.p,'Kalau tetap ingin masuk, ukuran di bawah sudah dipotong setengah.']}}
+function decide(v){const D=decide0(v),L=v.a&&isSig(v)?dobel(v):[];if(L.length)D.p.push(`Sinyal ${L.map(t=>TI[t].l).join(' dan ')} di ${v.a.name} juga sedang jalan ke arah yang sama. Kalau sudah ikut yang itu, jangan masuk lagi, karena risikonya jadi dobel.`);if(!isSig(v)||!isWeak(v.a.id,v.tf))return D; // sinyal di aset yang tidak terbukti: jangan tampil sebagai ajakan
+  return {c:'W',t:'LEBIH BAIK LEWATI',s:`Ada sinyal ${bj(v.o.dir)}, tapi ${evT(v.a.id,v.tf)==='baru'?v.a.name+' belum diuji sendiri di '+TI[v.tf].l:`hasil uji ${v.a.name} di ${TI[v.tf].l} lemah`}`,p:[...D.p,'Kalau tetap ingin masuk, ukuran di bawah sudah dipotong setengah.']}}
 function decide0(v){
   if(v.k==='load')return {c:'',t:'MEMUAT',s:'Mengambil riwayat harga…',p:[]};
   if(v.k==='err')return {c:'',t:'TIDAK ADA DATA',s:'',p:[v.msg]};
-  const a=v.a,o=v.o,p=[],lk=newsLock(a),ev=`Hasil uji ${a.name}: ${lc(EVL[evT(a.id)])}`,shut=v.mk?'':`Pasar aslinya tutup, buka lagi ${dhS(E.sys.nextOpen(Date.now()/1000,v.c))}.`,q=x=>P(x+offOf(a.id),v.px);
+  const a=v.a,o=v.o,p=[],lk=newsLock(a),I=TI[v.tf],ev=`Hasil uji ${a.name} di ${I.l}: ${lc(EVL[evT(a.id,v.tf)])}`,nc=E.sys.nextClose(Date.now()/1000,v.c,v.tf),shut=v.mk?'':`Pasar aslinya tutup, buka lagi ${dhS(E.sys.nextOpen(Date.now()/1000,v.c))}.`,q=x=>P(x+offOf(a.id),v.px);
   if(v.k==='buy'||v.k==='sell'){if(o.ag)p.push(agT(v));p.push(whyNow(v));p.push(`Sinyal pukul ${hmS(o.ts)}. Berlaku sampai ${dhS(v.till)}, selama harga belum ${o.dir>0?'di atas':'di bawah'} ${q(v.far)}.`);
     if(lk)p.push(`<b class="hold">Tunda dulu: ${esc(lk.ti)} rilis pukul ${hm(lk.t)}. Masuk paling cepat 15 menit sesudahnya.</b>`);else if(calUnk())p.push(`Jadwal berita belum bisa dicek. Lihat ${FFL} dulu: kalau ada berita besar USD dalam 1 jam, tunggu sampai 15 menit sesudahnya.`);return {c:o.dir>0?'L':'S',t:BJ(o.dir),s:ev,p}}
   if(v.k==='open'){if(o.ag)p.push(agT(v));p.push(whyNow(v));p.push(`Pasar buka lagi ${dhS(v.at)}. Masuk saat buka, kalau harganya belum ${o.dir>0?'di atas':'di bawah'} ${q(v.far)}.`);return {c:o.dir>0?'L':'S',t:BJ(o.dir)+' SAAT BUKA',s:ev,p}}
   if(v.k==='run'){const R=nowR(o,v.px);p.push(o.w<1?'TP 1 sudah kena dan stop loss pindah ke harga masuk. Sisa posisi sudah aman, biarkan jalan ke TP 2.':'Kalau Anda sudah ikut: tahan, biarkan SL dan TP bekerja.');p.push('Kalau belum ikut: jangan kejar. Tunggu sinyal berikutnya.');if(shut)p.push(shut);
     return {c:'R',t:'SUDAH JALAN',s:`${BJ(o.dir)} sejak ${dhS(o.t)}, sekarang ${rT(R)}`,p}}
   if(v.k==='wait'){const w=v.w,up=w.dir>0;
-    if(w.dist<=0&&v.mk)p.push(`Harga sedang ${up?'di atas':'di bawah'} level itu. Tunggu candle 1 jam ini ditutup, sekitar pukul ${hmS(Math.ceil(Date.now()/36e5)*3600)}.`);
-    else if(w.dist<=0)p.push(`Sekarang ${q(v.px)}, sudah ${up?'di atas':'di bawah'} level itu, tapi pasar aslinya sedang tutup. Baru dihitung kalau masih di sana saat candle 1 jam ditutup di jam pasar.`);
-    else p.push(`Sekarang ${q(v.px)}, kurang ${pct(Math.abs(w.dist),false)} lagi. Belum perlu melakukan apa-apa.`);
-    if(v.c==='s'||v.c==='i')p.push(`Hanya berlaku saat bursa New York buka (${nyHours()}).`);if(v.safe)p.push(safeT(v)+' Kalau Anda masih memegangnya, biarkan jalan.');if(shut)p.push(shut);
-    return {c:'W',t:'TUNGGU',s:`${BJ(w.dir)} kalau candle 1 jam ditutup ${up?'di atas':'di bawah'} ${q(w.lv)}`,p,bar:Math.max(4,Math.min(100,(1-w.da/1.5)*100)),up}}
+    if(w.dist<=0&&v.mk)p.push(`Harga sedang ${up?'di atas':'di bawah'} level itu. Tunggu ${I.cd} ini ditutup ${dhS(nc)}.`);
+    else if(w.dist<=0)p.push(`Sekarang ${q(v.px)}, sudah ${up?'di atas':'di bawah'} level itu, tapi pasar aslinya sedang tutup. Baru dihitung kalau masih di sana saat ${I.cd} ditutup di jam pasar.`);
+    else p.push(`Sekarang ${q(v.px)}, kurang ${pct(Math.abs(w.dist),false)} lagi. Belum perlu melakukan apa-apa.`+(v.tf!=='1h'&&v.mk?` ${I.cd[0].toUpperCase()+I.cd.slice(1)} berikutnya ditutup ${dhS(nc)}.`:''));
+    if(v.tf==='1h'&&(v.c==='s'||v.c==='i'))p.push(`Hanya berlaku saat bursa New York buka (${nyHours()}).`);if(v.tf==='4h'&&(v.c==='s'||v.c==='i'))p.push(`Yang dihitung hanya candle yang ditutup di jam bursa New York (${nyHours()}).`);if(v.safe)p.push(safeT(v)+' Kalau Anda masih memegangnya, biarkan jalan.');if(shut)p.push(shut);
+    return {c:'W',t:'TUNGGU',s:`${BJ(w.dir)} kalau ${I.cd} ditutup ${up?'di atas':'di bawah'} ${q(w.lv)}`,p,bar:Math.max(4,Math.min(100,(1-w.da/1.5)*100)),up}}
   p.push(noneT(v));if(v.safe&&!v.st.full)p.push(safeT(v));if(shut)p.push(shut);return {c:'N',t:'LEWATI DULU',s:'Belum ada yang bisa ditunggu di sini',p};
 }
 function renderDec(v){
-  const D=decide(v),a=find(S.cur),b=$('dec');b.className='dec '+D.c;$('decK').textContent='Keputusan sekarang'+(a?' · '+a.name:'');$('decB').textContent=D.t;$('decS').textContent=D.s;$('decP').innerHTML=D.p.map(x=>`<p>${x}</p>`).join('');
+  const D=decide(v),a=find(S.cur),b=$('dec');b.className='dec '+D.c;$('decK').textContent='Keputusan sekarang'+(a?' · '+a.name:'')+' · '+TI[pTF()].l;$('decB').textContent=D.t;$('decS').textContent=D.s;$('decP').innerHTML=D.p.map(x=>`<p>${x}</p>`).join('');
   $('decBar').hidden=D.bar==null;if(D.bar!=null){$('decFill').style.width=D.bar+'%';$('decFill').className=D.up?'u':'d'}
 }
 let PS=null,OFFS=LS.get('offs',{});
@@ -1716,8 +1772,8 @@ function uOpen(a){return !a||E.sys.isOpen(Date.now()/1000,cls(a))}
 function renderPlan(v){
   const a=find(S.cur),p=planOf(v),el=$('plan');PS=p;el.hidden=!p;if(!p)return;
   const o=offOf(a.id),q=x=>P(x+o,p.e),z=sizeOf(a.id,p),lk=newsLock(a);
-  $('pT').textContent=!p.real?`Rencana kalau tembus`:v.k==='run'?'Rencana sinyal yang jalan':'Pasang seperti ini';
-  $('pRows').innerHTML=[['Masuk',q(p.e),v.k==='run'?'harga saat sinyal muncul':p.real?`harga saat sinyal. Masuk di harga pasar, paling jauh ${q(v.far)}`:'begitu candle ditutup lewat level','' ],['Stop loss',q(p.sl),`rugi ${usd(z.ra)} kalau kena (${pct(p.r/p.e,false)})`,'dn'],['TP 1',q(p.tp1),`tutup sepertiga (${units(z.u1)} ${unitOf(a)}), untung ${usd(z.g1)}, lalu geser SL ke harga masuk`,'up'],['TP 2',q(p.tp2),`tutup sisanya, total untung ${usd(z.g2)}`,'up']].map(r=>`<div><dt>${r[0]}</dt><dd class="${r[3]}">${r[1]}</dd><small>${r[2]}</small></div>`).join('');
+  $('pT').textContent=!p.real?`Rencana ${TI[v.tf].l} kalau tembus`:v.k==='run'?`Rencana sinyal ${TI[v.tf].l} yang jalan`:`Pasang seperti ini (${TI[v.tf].l})`;
+  $('pRows').innerHTML=[['Masuk',q(p.e),v.k==='run'?'harga saat sinyal muncul':p.real?`harga saat sinyal. Masuk di harga pasar, paling jauh ${q(v.far)}`:p.now?'perkiraan dari harga sekarang, pastinya setelah candle ditutup':'begitu candle ditutup lewat level','' ],['Stop loss',q(p.sl),`rugi ${usd(z.ra)} kalau kena (${pct(p.r/p.e,false)})`,'dn'],['TP 1',q(p.tp1),`tutup sepertiga (${units(z.u1)} ${unitOf(a)}), untung ${usd(z.g1)}, lalu geser SL ke harga masuk`,'up'],['TP 2',q(p.tp2),`tutup sisanya, total untung ${usd(z.g2)}`,'up'],['Batas waktu',TI[v.tf].days+(v.c==='c'?' hari':' hari bursa'),'kalau TP 2 belum kena sampai saat itu, tutup sisanya di harga pasar','']].map(r=>`<div><dt>${r[0]}</dt><dd class="${r[3]}">${r[1]}</dd><small>${r[2]}</small></div>`).join('');
   $('psOut').innerHTML=`<div><span>Ukuran posisi</span><b>${units(z.u)} ${unitOf(a)}</b></div><div><span>Nilai posisi</span><b>${usd(z.nt)}</b></div><div><span>Leverage terpakai</span><b>${F(z.lev,2)}×</b></div><div><span>Perkiraan biaya (${F(S.fee*100,2)}%)</span><b>${usd(z.fee)}</b></div>`;
   const N=[];if(z.half)N.push(`Ukuran sudah dipotong setengah, karena ${halfWhy(a,p)}.`);if(z.cap)N.push(`Ukuran dibatasi leverage ${F(S.maxL,1)}×, jadi ruginya lebih kecil dari batas risiko Anda.`);if(S.risk>2)N.push(`Risiko ${F(S.risk,1)}% per trade terlalu besar. Yang wajar 0,5–1%.`);if(lk&&p.real&&v.k!=='run')N.push(`${lk.ti} rilis pukul ${hm(lk.t)}. Tunggu sampai 15 menit setelahnya.`);else if(calUnk()&&p.real&&v.k!=='run')N.push('Jadwal berita belum bisa dicek. Lihat Forex Factory dulu sebelum masuk.');
   $('pNote').hidden=!N.length;$('pNote').innerHTML=N.map(x=>`<span>${esc(x)}</span>`).join('');
@@ -1726,15 +1782,31 @@ function renderPlan(v){
   $('bkInfo').textContent=o?`Semua angka sudah disesuaikan ${o>0?'+':'−'}${P(Math.abs(o),v.px)} ke harga broker Anda.`:'Isi harga yang tampil di Bybit sekarang, supaya angka rencana cocok dengan aplikasi tempat Anda trading.';
   rpCnt();
 }
+/* tiga rencana berdampingan, supaya bedanya langsung kelihatan */
+function renderCmp(){
+  const a=find(S.cur),o=offOf(a.id),cur=pTF(),V=PTF.map(tf=>{const v=advice(a.id,tf);return {tf,v,p:v.st?planOf(v):null}}),any=V.some(x=>x.v.st);$('cmpBox').hidden=!any;if(!any)return;
+  const st=v=>isSig(v)?[isWeak(a.id,v.tf)?'Lebih baik lewati':BJ(v.o.dir)+(v.k==='open'?' saat buka':''),isWeak(a.id,v.tf)?'':v.o.dir>0?'up':'dn']:v.k==='run'?['Sudah jalan','']:v.k==='wait'?['Tunggu '+bj(v.w.dir),v.w.dir>0?'up':'dn']:v.k==='none'?['Lewati','']:['–',''];
+  const c=(f,k)=>V.map(x=>`<td class="${x.tf===cur?'me ':''}${k||''}">${f(x)}</td>`).join(''),n=k=>x=>x.p?P(x.p[k]+o,x.p.e):'–',sz=x=>x.p?units(sizeOf(a.id,x.p).u):'–';
+  $('cmpT').innerHTML=`<thead><tr><td></td>${V.map(x=>`<th scope="col" class="${x.tf===cur?'me':''}"><button data-tf="${x.tf}" aria-pressed="${x.tf===cur}">${TI[x.tf].l}</button></th>`).join('')}</tr></thead><tbody><tr><th scope="row">Status</th>${V.map(x=>{const [t,k]=st(x.v);return `<td class="${x.tf===cur?'me ':''}${k}"><b>${t}</b></td>`}).join('')}</tr><tr><th scope="row">Masuk</th>${c(n('e'))}</tr><tr><th scope="row">Stop loss</th>${c(n('sl'),'dn')}</tr><tr><th scope="row">TP 1</th>${c(n('tp1'),'up')}</tr><tr><th scope="row">TP 2</th>${c(n('tp2'),'up')}</tr><tr><th scope="row">Ukuran</th>${c(sz)}</tr><tr><th scope="row">Ditahan</th>${c(x=>TI[x.tf].hold.replace('sekitar ','±'))}</tr><tr><th scope="row">Maksimal</th>${c(x=>TI[x.tf].days+' hari')}</tr></tbody>`;
+  const E2=V.filter(x=>x.p),same=E2.some((x,i)=>E2.some((y,j)=>j>i&&Math.abs(x.p.e/y.p.e-1)<1e-6));
+  $('cmpN').textContent='Pilih satu timeframe saja untuk satu aset. Kalau diambil dua-duanya, risikonya jadi dobel.'+(same?' Harga masuknya bisa sama kalau titik tertinggi atau terendahnya memang sama, tapi stop loss dan TP-nya tetap beda.':'');
+}
+function whyDay(v){ // 1D: hanya dua syarat
+  const d=v.dir,up=d>0,real=!!v.o,q=(real?v.o.sc:v.st.Q[d]).q,W=v.w,n=spanT(v.c,20,'1d');
+  const A=[[`Harga ${up?'di atas':'di bawah'} rata-rata 50 hari`,q.a?'ok':'no',q.a?'Sudah.':'Belum.'],[`Rata-rata 20 hari ${up?'di atas':'di bawah'} rata-rata 50 hari`,q.b?'ok':'no',q.b?`Tren harian ${up?'naik':'turun'}.`:`Tren harian belum ${up?'naik':'turun'}.`],[`Menembus titik ${up?'tertinggi':'terendah'} ${n}`,real?'ok':'pd',real?'Sudah.':W?`Belum. Candle harian perlu ditutup ${up?'di atas':'di bawah'} ${P(W.lv+offOf(v.a.id),v.px)}.`:'Baru dicek kalau tren hariannya sudah searah.']];
+  $('why').innerHTML=A.map(([t,k,s])=>`<li class="${k}"><i aria-hidden="true">${{pd:'…',ok:'✓',no:'✗'}[k]}</i><div><b>${t}</b><small>${s}</small></div></li>`).join('');
+  $('whyT').textContent=real?`Kenapa ${bj(d)}?`:`Yang sudah dan belum terpenuhi untuk ${bj(d)}`;$('whyS').textContent='Di 1D ketiganya wajib terpenuhi.';
+}
 function renderWhy(v){
-  const el=$('why'),box=$('whyBox');if(!v.st){box.hidden=true;return}box.hidden=false;
+  const el=$('why'),box=$('whyBox');if(!v.st){box.hidden=true;return}box.hidden=false;if(v.tf==='1d'){whyDay(v);return}
+  const h4=v.tf==='4h',cn=h4?'candle 4 jam':'jam';
   const d=v.dir,up=d>0,real=!!v.o,z=real?v.o.sc:v.st.Q[d],p=z.p,q=z.q,c=v.c,W=v.w,nw=Date.now()/1000,pend=['','Dicek saat harga tembus.'];
   const A=[[`Tren harian ${up?'naik':'turun'}`,p.d1,20,q.a&&q.b?`Harga ${up?'di atas':'di bawah'} rata-rata 50 hari, rata-rata 20 hari juga.`:q.a?`Harga sudah ${up?'di atas':'di bawah'} rata-rata 50 hari, tapi rata-rata 20 hari belum ikut.`:q.b?`Rata-rata 20 hari masih searah, tapi harga sudah ${up?'turun di bawah':'naik di atas'} rata-rata 50 hari.`:'Arahnya berlawanan.'],
    ['Dorongan sebulan terakhir',p.m20,10,p.m20===10?`${up?'Naik':'Turun'} jelas dibanding 20 hari bursa lalu.`:p.m20?'Searah, tapi masih lemah.':'Berlawanan arah.'],
-   ['Dorongan seminggu terakhir',p.m5,5,p.m5?'Searah.':'Berlawanan arah.'],['Harga terhadap rata-rata 200 jam',p.e200,5,p.e200?(up?'Di atas.':'Di bawah.'):(up?'Masih di bawah.':'Masih di atas.')],
-   [`Menembus titik ${up?'tertinggi':'terendah'}`,real?p.brk:0,30,real?`Tembus titik ${spanT(c,p.brk===30?120:55)}.`:W?`Belum. Perlu ditutup ${up?'di atas':'di bawah'} ${P(W.lv+offOf(v.a.id),v.px)}.`:'Belum ada level yang layak ditunggu.',!real],
+   ['Dorongan seminggu terakhir',p.m5,5,p.m5?'Searah.':'Berlawanan arah.'],[`Harga terhadap rata-rata 200 ${cn}`,p.e200,5,p.e200?(up?'Di atas.':'Di bawah.'):(up?'Masih di bawah.':'Masih di atas.')],
+   [`Menembus titik ${up?'tertinggi':'terendah'}`,real?p.brk:0,30,real?`Tembus titik ${spanT(c,p.brk===30?120:55,v.tf)}.`:W?`Belum. Perlu ditutup ${up?'di atas':'di bawah'} ${P(W.lv+offOf(v.a.id),v.px)}.`:'Belum ada level yang layak ditunggu.',!real],
    ['Candle penutup kuat',real?p.clv:0,10,real?(p.clv===10?'Ditutup dekat ujungnya.':p.clv?'Cukup kuat.':'Ada penolakan di ujung candle.'):pend[1],!real],
-   ['Volume di atas biasa',real?p.vol:0,10,real?(!ok(q.vr)?'Data volume tidak ada.':`${F(q.vr,1)}× rata-rata 20 jam.`):pend[1],!real],
+   ['Volume di atas biasa',real?p.vol:0,10,real?(!ok(q.vr)?'Data volume tidak ada.':`${F(q.vr,1)}× rata-rata 20 ${cn}.`):pend[1],!real],
    ['Jam ramai',real?p.ses:E.sys.hot(nw,c)&&v.mk?10:0,10,real?(p.ses?'Muncul di jam ramai.':'Muncul di jam sepi.'):E.sys.hot(nw,c)&&v.mk?'Sekarang jam ramai.':c==='s'||c==='i'?`Saat bursa New York buka, ${nyHours()}.`:`Pukul ${hotHours()}.`,!real&&!(E.sys.hot(nw,c)&&v.mk)]];
   el.innerHTML=A.map(([n,s,m,t,pd])=>{const k=pd?'pd':s>=m?'ok':s>0?'hf':'no';return `<li class="${k}"><i aria-hidden="true">${{pd:'…',ok:'✓',hf:'~',no:'✗'}[k]}</i><div><b>${n}</b><small>${t}</small></div></li>`}).join('');
   const nOk=A.filter(x=>!x[4]&&x[1]>=x[2]).length,nHf=A.filter(x=>!x[4]&&x[1]>0&&x[1]<x[2]).length;
@@ -1742,12 +1814,12 @@ function renderWhy(v){
   $('whyS').textContent=real?`${nOk} dari 8 syarat terpenuhi${nHf?`, ${nHf} terpenuhi sebagian`:''}. Itu cukup untuk jadi sinyal.`:W?'Kalau candle ditutup lewat level itu dan syarat lainnya cukup, sinyalnya muncul di sini.':v.st.full?'':'Syaratnya belum cukup untuk jadi sinyal, walau levelnya tembus.';
 }
 const hotHours=()=>{const t=Date.now()/1000,o=E.sys.nyp(t),b=t-o.h*3600;return hmS(b+2*3600)+'–'+hmS(b+16*3600)+' '+tzLab()};
-function sigRow(t){const r=t.R,k={SL:'kena stop loss',BE:'TP 1, sisanya impas',TP:'TP 1 dan TP 2 kena',T:'ditutup setelah 10 hari'}[t.why];return `<li><span>${new Date(t.t*1000).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span><b class="${t.dir>0?'up':'dn'}">${BJ(t.dir)}</b><span>${k}</span><b class="${r>0?'up':'dn'}">${rT(r)}</b></li>`}
+function sigRow(t){const r=t.R,k={SL:'kena stop loss',BE:'TP 1, sisanya impas',TP:'TP 1 dan TP 2 kena',T:`ditutup setelah ${TI[pTF()].days} hari`}[t.why];return `<li><span>${new Date(t.t*1000).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span><b class="${t.dir>0?'up':'dn'}">${BJ(t.dir)}</b><span>${k}</span><b class="${r>0?'up':'dn'}">${rT(r)}</b></li>`}
 function renderEv(v){
-  const id=S.cur,a=find(id),e=EV[id],y=SY[id],T=y&&y.run?y.run.T:[],s=E.sys.stat(T),days=y&&y.X?Math.round((y.X.t[y.X.n-1]-y.X.t[0])/86400):0;
-  $('evT').textContent='Seberapa bisa dipercaya di '+a.name+'?';
+  const id=S.cur,a=find(id),tf=pTF(),lb=TI[tf].l,e=evOf(id,tf),y=syOf(id,tf),T=y&&y.run?y.run.T:[],s=E.sys.stat(T),days=y&&y.X?Math.round((y.X.t[y.X.n-1]-y.X.t[0])/86400):0;
+  $('evT').textContent=`Seberapa bisa dipercaya ${a.name} di ${lb}?`;
   const rk=S.acct*S.risk/100,r2=x=>(x>0?'+':x<0?'−':'')+F(Math.abs(x),2)+'R';
-  $('evB').innerHTML=(e?`<p><b>${F(e.n,0)} sinyal diuji</b> (${e.y}${e.d?', data harian':''}). ${F(e.w*10,0)} dari 10 untung, kebanyakan untung kecil. Rata-rata per sinyal setelah biaya: <b class="${e.a>0?'up':'dn'}">${r2(e.a)}</b>, atau ${e.a>0?'+':'−'}${usd(e.a*rk)} untuk risiko ${usd(rk)}.${e.nr?` Sejak 2021: ${r2(e.ar)} dari ${e.nr} sinyal.`:''}</p><p class="tier ${e.t}">${EVL[e.t]}${{lemah:': di uji hasilnya impas atau rugi. Lebih baik lewati. Kalau tetap masuk, ukurannya sudah dipotong setengah.',cukup:': untungnya ada, tapi tipis. Disiplin stop loss dan biaya yang murah lebih menentukan daripada sinyalnya.',kecil:': sinyal yang diuji baru sedikit, jadi anggap sebagai petunjuk.',bagus:': termasuk yang terbaik di antara aset yang diuji.'}[e.t]}</p>`:`<p><b>${esc(a.name)} belum diuji sendiri.</b> Di 28 saham besar AS (data harian 2010–2026) hasil aturan ini rata-rata hampir impas, jadi ukurannya dipotong setengah.</p>`)
+  $('evB').innerHTML=(e?`<p><b>${F(e.n,0)} sinyal ${lb} diuji</b> (${e.y}${e.d?', data harian':''}). ${F(e.w*10,0)} dari 10 untung, kebanyakan untung kecil. Rata-rata per sinyal setelah biaya: <b class="${e.a>0?'up':'dn'}">${r2(e.a)}</b>, atau ${e.a>0?'+':'−'}${usd(e.a*rk)} untuk risiko ${usd(rk)}.${e.nr?` Sejak 2021: ${r2(e.ar)} dari ${e.nr} sinyal.`:''}</p><p class="tier ${e.t}">${EVL[e.t]}${{lemah:`: ${e.k||'di uji hasilnya impas atau rugi'}. Lebih baik lewati. Kalau tetap masuk, ukurannya sudah dipotong setengah.`,cukup:': untungnya ada, tapi tipis. Disiplin stop loss dan biaya yang murah lebih menentukan daripada sinyalnya.',kecil:': sinyal yang diuji baru sedikit, jadi anggap sebagai petunjuk.',bagus:': termasuk yang terbaik di antara aset yang diuji.'}[e.t]}</p>`:`<p><b>${esc(a.name)} belum diuji sendiri di ${lb}.</b> ${tf==='1d'?'Di 28 saham besar AS (2010–2026) aturan 1D rata-rata untung $1,80 untuk risiko $10, tapi beli kapan saja di saham-saham itu hasilnya sama. Jadi':tf==='4h'?'Data 4 jam untuk saham ini tidak tersedia, jadi':'Di 28 saham besar AS (data harian 2010–2026) hasil aturan ini rata-rata hampir impas, jadi'} ukurannya dipotong setengah.</p>`)
    +(T.length?`<p>Di ${days} hari terakhir: ${s.k} sinyal, ${s.w} untung, total <b class="${s.tot>=0?'up':'dn'}">${rT(s.tot)}</b>.</p><ul class="sgl">${T.slice(-5).reverse().map(sigRow).join('')}</ul>`:y&&y.X?`<p>Belum ada sinyal di ${days} hari terakhir.</p>`:'');
 }
 const CHECK=['Sinyalnya masih berlaku, belum lewat batas waktu atau batas harga','Stop loss dan TP dipasang bersamaan dengan posisi','Ukuran posisi sesuai hitungan di atas','Belum 2 kali rugi beruntun hari ini','Tidak ada berita besar dalam 1 jam ke depan'];
@@ -1774,7 +1846,7 @@ function renderBtab(){
   else if(S.btab==='mtf'){
     const rows=TFL.map(tf=>{const x=DT[key(S.cur,tf)];if(!x||!x.A)return `<tr><td><b>${TFS[tf].lab}</b></td><td colspan="5"><small>${x&&x.err?esc(x.err):'Memuat…'}</small></td></tr>`;const J=x.I,j=J.n-1,hk=J.hidx[j]-1,ht=hk>=0?J.H.c[hk]>J.H.e20[hk]?'Naik':'Turun':'–',u=J.c[j]>J.e20[j]&&J.e20[j]>J.e50[j],w=J.c[j]<J.e20[j]&&J.e20[j]<J.e50[j];
       return `<tr${tf===S.tf?' style="background:var(--bg)"':''}><td><b>${TFS[tf].lab}</b></td><td class="${u?'up':w?'dn':''}"><b>${u?'Naik':w?'Turun':'Campur'}</b></td><td>${x.rt.lab}</td><td class="num">${F(J.rsi[j],1)}</td><td class="num">${F(J.adx[j],1)}</td><td>${TFN[J.ht]||J.ht}: ${ht}</td></tr>`});
-    el.innerHTML=`<div class="scroll"><table class="mtf"><thead><tr><th>Timeframe</th><th>Arah (EMA 20/50)</th><th>Ringkasan</th><th>RSI</th><th>ADX</th><th>Tren di atasnya</th></tr></thead><tbody>${rows.join('')}</tbody></table></div><p style="font-size:13px;color:var(--mut);margin:10px 0 0">Untuk melihat gambaran besar. Sinyal beli/jual selalu dihitung dari grafik 1 jam dengan arah harian, karena di situlah sistemnya diuji.</p>`;
+    el.innerHTML=`<div class="scroll"><table class="mtf"><thead><tr><th>Timeframe</th><th>Arah (EMA 20/50)</th><th>Ringkasan</th><th>RSI</th><th>ADX</th><th>Tren di atasnya</th></tr></thead><tbody>${rows.join('')}</tbody></table></div><p style="font-size:13px;color:var(--mut);margin:10px 0 0">Untuk melihat gambaran besar. Rencana masuk, stop loss, dan TP ada di 1H, 4H, dan 1D; tabel ini tidak ikut menentukannya.</p>`;
     mtfLoad(S.cur)}
   else if(S.btab==='adv'){const dir=advice(d.id).dir||1,cf=E.confirm(I,i,dir);
     el.innerHTML=`<p style="margin:0 0 8px;font-size:14px">Dilihat untuk sisi <b>${bj(dir)}</b>. ${cf.pos} searah, ${cf.neg} berlawanan.</p><ul class="advl">${cf.R.map(r=>`<li class="${r.s>0?'up':r.s<0?'dn':''}"><span>${r.s>0?'✓':r.s<0?'✗':'–'}</span><div><b>${esc(r.n)}</b><small>${esc(String(r.t).replace('{p}',ok(r.px)?P(r.px,c):''))}</small></div></li>`).join('')}</ul><p style="font-size:13px;color:var(--mut);margin:10px 0 0">Tujuh hal ini sudah diuji pada 2.878 sinyal: hampir selalu ikut searah saat harga menembus level, jadi tidak membantu memilih sinyal yang lebih bagus. Karena itu tidak dipakai untuk keputusan, hanya untuk belajar.</p>`}
@@ -1821,7 +1893,7 @@ function spark(id){
   const pts=c.map((v,i)=>`${(i*w/(c.length-1)).toFixed(1)},${(H-2-(v-mn)/((mx-mn)||1)*(H-4)).toFixed(1)}`).join(' ');
   return `<svg viewBox="0 0 ${w} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" style="stroke:${c[c.length-1]>=c[0]?'var(--up)':'var(--dn)'}" stroke-width="1.6" points="${pts}" vector-effect="non-scaling-stroke"/></svg>`;
 }
-function chip(v){switch(v.k){case 'buy':case 'sell':return isWeak(v.a.id)?['',bj(v.o.dir)+' (bukti lemah)']:['La',BJ(v.o.dir)];case 'open':return isWeak(v.a.id)?['',bj(v.o.dir)+' (bukti lemah)']:['La',BJ(v.o.dir)+' saat buka'];case 'run':return ['R','jalan '+rT(nowR(v.o,v.px))];case 'wait':return ['W',(v.w.dir>0?'tembus ↑ ':'tembus ↓ ')+pct(Math.abs(v.w.dist),false)];case 'none':return ['','lewati'];case 'err':return ['','!'];default:return ['','…']}}
+function chip(v){switch(v.k){case 'buy':case 'sell':return isWeak(v.a.id,v.tf)?['',bj(v.o.dir)+' (bukti lemah)']:['La',BJ(v.o.dir)];case 'open':return isWeak(v.a.id,v.tf)?['',bj(v.o.dir)+' (bukti lemah)']:['La',BJ(v.o.dir)+' saat buka'];case 'run':return ['R','jalan '+rT(nowR(v.o,v.px))];case 'wait':return ['W',v.w.dist<=0?'sedang tembus '+(v.w.dir>0?'↑':'↓'):(v.w.dir>0?'tembus ↑ ':'tembus ↓ ')+pct(v.w.dist,false)];case 'none':return ['','lewati'];case 'err':return ['','!'];default:return ['','…']}}
 function renderWL(){
   const gs=[...GROUPS,'Lainnya'];let h='';
   for(const g of gs){const items=all().filter(a=>(a.g||'Lainnya')===g);if(!items.length)continue;h+=`<div class="wg">${GNAME[g]||g}</div>`;
@@ -1898,7 +1970,7 @@ function paintAll(){if(document.hidden)return;netBanner();status();const v=view(
 function status(){
   const el=$('live'),n=all().filter(a=>H1[a.id]&&H1[a.id].R).length,N=all().length,last=Math.max(0,...all().map(a=>H1[a.id]&&H1[a.id].at||0));
   el.textContent=!n?(firstDone?'Tidak ada data':'Memuat…'):n<N&&!firstDone?`Memuat ${n}/${N}`:Date.now()-last<180e3?'Harga live':'Data '+ago(last);el.className='live'+(n&&Date.now()-last<180e3?' on':'');
-  document.querySelectorAll('#tfSeg button').forEach(b=>b.classList.toggle('on',b.dataset.tf===S.tf));
+  document.querySelectorAll('#tfSeg button').forEach(b=>b.classList.toggle('on',b.dataset.tf===S.tf));document.querySelectorAll('.pseg button').forEach(b=>{const on=b.dataset.tf===pTF();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
 }
 /* =============== alerts =============== */
 let AL=LS.get('alerts',[]);if(!Array.isArray(AL))AL=[];let ALOG=LS.get('alog',[]);
@@ -1908,12 +1980,12 @@ function notify(t){toast(t);if(S.snd)beep();try{if(window.Notification&&Notifica
 function checkPx(id,px){let hit=false;for(const a of AL){if(!a.on||a.a!==id)continue;if(a.op>0?px>=a.px:px<=a.px){a.on=false;a.hit=Date.now();hit=true;const as=find(id);notify(`${as?as.name:id} ${a.op>0?'≥':'≤'} ${P(a.px)} (sekarang ${P(px)})${a.note?' · '+a.note:''}`)}}if(hit){LS.set('alerts',AL);if(view()==='alert')renderAL()}}
 const SEEN=LS.get('seen',{});
 function checkSig(){ // kabari sekali per sinyal baru
-  let ch=false;const on=[];for(const a of all()){const v=advice(a.id);if((v.k!=='buy'&&v.k!=='sell')||isWeak(a.id))continue;on.push(BJ(v.o.dir)+' '+a.name);if(SEEN[a.id]===v.o.ts)continue;SEEN[a.id]=v.o.ts;ch=true;
-    if(firstDone&&S.alA){const p=planOf(v),q=x=>P(x+offOf(a.id),p.e);notify(`${BJ(v.o.dir)} ${a.name} di ${q(p.e)}. SL ${q(p.sl)}, TP 1 ${q(p.tp1)}, TP 2 ${q(p.tp2)}.`)}}
+  let ch=false;const on=[];for(const a of all())for(const tf of PTF){const v=advice(a.id,tf),sk=syk(a.id,tf),lb=TI[tf].l;if((v.k!=='buy'&&v.k!=='sell')||isWeak(a.id,tf))continue;on.push(`${BJ(v.o.dir)} ${a.name} ${lb}`);if(SEEN[sk]===v.o.ts)continue;SEEN[sk]=v.o.ts;ch=true;
+    if(firstDone&&S.alA){const p=planOf(v),q=x=>P(x+offOf(a.id),p.e);notify(`${BJ(v.o.dir)} ${a.name} (${lb}) di ${q(p.e)}. SL ${q(p.sl)}, TP 1 ${q(p.tp1)}, TP 2 ${q(p.tp2)}.`)}}
   if(ch)LS.set('seen',SEEN);document.title=(on.length>2?on.length+' sinyal aktif · ':on.length?on.join(', ')+' · ':'')+'Radar Trading';
 }
 const hasAl=(id,w)=>AL.some(a=>a.on&&a.a===id&&a.op===w.dir&&Math.abs(a.px/w.lv-1)<.002);
-function setAl(id){const v=advice(id);if(v.k!=='wait')return;const w=v.w,a=find(id);if(!hasAl(id,w)){AL.push({id:Date.now(),a:id,op:w.dir,px:w.lv,note:'Menyentuh level tembus. Tunggu candle 1 jam ditutup, lalu cek '+a.name+'.',on:true,ts:Date.now()});LS.set('alerts',AL)}
+function setAl(id){const v=advice(id);if(v.k!=='wait')return;const w=v.w,a=find(id);if(!hasAl(id,w)){AL.push({id:Date.now(),a:id,op:w.dir,px:w.lv,note:`Menyentuh level tembus ${TI[v.tf].l}. Tunggu ${TI[v.tf].cd} ditutup, lalu cek ${a.name}.`,on:true,ts:Date.now()});LS.set('alerts',AL)}
   toast(`Alarm ${a.name} dipasang di ${P(w.lv+offOf(id),v.px)}. Bunyinya hanya saat halaman ini terbuka; untuk HP, pasang juga alarm harga di Bybit.`);paintAll();if(view()==='analisa')renderSide()}
 function renderAL(){
   const sel=$('alAsset').value;$('alAsset').innerHTML=all().map(a=>`<option value="${esc(a.id)}"${a.id===(sel||S.cur)?' selected':''}>${esc(a.name)}</option>`).join('');
@@ -1929,7 +2001,7 @@ const jPL=j=>ok(j.ex)&&j.ex!==null&&ok(j.sz)?j.dir*(j.ex-j.en)*j.sz:null;
 const dayKey=t=>{const x=new Date(t);return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()};
 const todayJ=()=>J.filter(j=>dayKey(j.ts)===dayKey(Date.now()));
 function rpCnt(){const n=todayJ().length;$('rpCnt').textContent=n?`Trade hari ini: ${n} (idealnya ${S.maxT>1?'1–'+S.maxT:1})`:''}
-function toJr(id){const v=advice(id);if(!v.o)return;const p=planOf(v),o=offOf(id),z=sizeOf(id,p),f={a:id,dir:p.dir,en:p.e+o,sl:p.sl+o,tp:p.tp2+o,sz:+z.u.toPrecision(6),sc:v.o.s,tf:'1h'};go('jurnal');setTimeout(()=>{jFill(f);msg('jMsg','Sudah terisi dari rencana. Sesuaikan harga masuk Anda, lalu simpan.')},30)}
+function toJr(id){const v=advice(id);if(!v.o)return;const p=planOf(v),o=offOf(id),z=sizeOf(id,p),f={a:id,dir:p.dir,en:p.e+o,sl:p.sl+o,tp:p.tp2+o,sz:+z.u.toPrecision(6),sc:v.tf==='1d'?100:v.o.s,tf:v.tf};go('jurnal');setTimeout(()=>{jFill(f);msg('jMsg','Sudah terisi dari rencana. Sesuaikan harga masuk Anda, lalu simpan.')},30)}
 function num(id){const v=$(id).value.trim();return v===''?null:parseFloat(v)}
 function jFill(o){$('jId').value=o.id||'';$('jAsset').value=o.a||S.cur;$('jDir').value=String(o.dir||1);for(const [f,k] of [['jEntry','en'],['jSL','sl'],['jTP','tp'],['jSize','sz'],['jExit','ex']])$(f).value=o[k]!=null&&ok(o[k])?String(+(+o[k]).toPrecision(8)):'';$('jScore').value=ok(o.sc)&&o.sc>=75?'100':'';$('jTf').value=o.tf||S.tf;$('jEmo').value=o.emo||'Tenang';$('jNote').value=o.note||'';$('jFormT').textContent=o.id?'Ubah trade':'Catat trade'}
 function renderJ(){
@@ -1995,38 +2067,42 @@ function headline(P1){
   if(top.length)return [`${top[0].a.name}: ${BJ(top[0].v.o.dir)} saat pasar buka.`,`Buka lagi ${dhS(top[0].v.at)}. Siapkan angkanya dari sekarang.`];
   if(!mo&&!io){return ['Pasar sedang tutup.',`Emas, perak, dan minyak buka lagi ${dhS(E.sys.nextOpen(t,'m'))}. Saham AS ${dhS(E.sys.nextOpen(t,'i'))}. Sementara itu, lihat level yang ditunggu di bawah.`]}
   const A=W.filter(x=>x.v.mk);
-  if(A.length&&A[0].v.w.da<.4)return [`Belum ada peluang. ${A[0].a.name} paling dekat.`,`Kurang ${pct(Math.abs(A[0].v.w.dist),false)} lagi ke level ${bj(A[0].v.w.dir)}. Pasang alarm, lalu tinggalkan layarnya.`];
+  const nc=x=>dhS(E.sys.nextClose(t,x.v.c,pTF())),O=A.filter(x=>x.v.w.dist<=0&&!isWeak(x.a.id,x.v.tf));
+  if(O.length)return [`${O[0].a.name} sedang menembus level.`,`Jangan masuk dulu. Tunggu ${TI[pTF()].cd} ditutup ${nc(O[0])}. Kalau masih ${O[0].v.w.dir>0?'di atas':'di bawah'} level dan syarat lainnya cukup, sinyal ${bj(O[0].v.w.dir)}nya muncul di sini.`];
+  const A1=A.filter(x=>x.v.w.dist>0);
+  if(A1.length&&A1[0].v.w.da<.4)return [`Belum ada peluang. ${A1[0].a.name} paling dekat.`,`Kurang ${pct(A1[0].v.w.dist,false)} lagi ke level ${bj(A1[0].v.w.dir)}. Pasang alarm, lalu tinggalkan layarnya.`];
   return ['Belum ada peluang.','Tidak trading juga keputusan. Pasang alarm di level yang ditunggu, lalu cek lagi nanti.'];
 }
 /* bukti kalau analisanya jalan: aset yang pasarnya buka, kapan terakhir dan berikutnya dihitung */
-function runLine(L){const R=L.filter(x=>x.v.st);if(!R.length)return '';const op=R.filter(x=>x.v.mk),now=Date.now()/1000,last=Math.max(...R.map(x=>{const X=SY[x.a.id].X;return X.t[X.n-1]+3600})),nx=op.length?Math.ceil((now+1)/3600)*3600:Math.min(...R.map(x=>E.sys.nextOpen(now,x.v.c)));
-  return (op.length===R.length?`Analisa jalan terus untuk ${R.length} aset`:op.length?`Analisa jalan untuk ${op.length>2?op.length+' aset':op.map(x=>x.a.name).join(' dan ')}, sisanya menunggu pasar buka`:'Analisa menunggu pasar buka')+`. Terakhir dihitung ${dhS(last)}, berikutnya ${dhS(nx)} ${tzLab()}.`}
+function runLine(L){const R=L.filter(x=>x.v.st);if(!R.length)return '';const op=R.filter(x=>x.v.mk),now=Date.now()/1000,tf=pTF(),last=Math.max(...R.map(x=>tf==='1h'?x.v.st.end:Math.min(x.v.st.end,now))),nx=Math.min(...(op.length?op:R).map(x=>E.sys.nextClose(now,x.v.c,tf)));
+  return (op.length===R.length?`Analisa ${TI[pTF()].l} jalan terus untuk ${R.length} aset`:op.length?`Analisa ${TI[pTF()].l} jalan untuk ${op.length>2?op.length+' aset':op.map(x=>x.a.name).join(' dan ')}, sisanya menunggu pasar buka`:'Analisa menunggu pasar buka')+`. Terakhir dihitung ${dhS(last)}, berikutnya ${dhS(nx)} ${tzLab()}.`}
 const nextHighAll=()=>CAL?CAL.find(e=>e.t>Date.now()&&IMP[e.im]>=3&&e.cc==='USD'):null;
 function sigCard(x){
   const v=x.v,a=x.a,D=decide(v),p=planOf(v),o=offOf(a.id),q=y=>P(y+o,p.e),z=sizeOf(a.id,p);
-  return `<article class="sg ${D.c}"><header><h3>${esc(a.name)}</h3><b>${D.t}</b></header>${D.p.map(t=>`<p>${t}</p>`).join('')}${x.twin?`<p>Geraknya mirip ${esc(x.twin.name)}. Kalau ambil dua-duanya, risikonya jadi dobel.</p>`:''}
+  return `<article class="sg ${D.c}"><header><h3>${esc(a.name)} · ${TI[v.tf].l}</h3><b>${D.t}</b></header>${D.p.map(t=>`<p>${t}</p>`).join('')}${x.twin?`<p>Geraknya mirip ${esc(x.twin.name)}. Kalau ambil dua-duanya, risikonya jadi dobel.</p>`:''}
   <dl><div><dt>Masuk</dt><dd>${q(p.e)}</dd></div><div><dt>Stop loss</dt><dd>${q(p.sl)}</dd></div><div><dt>TP 1</dt><dd>${q(p.tp1)}</dd></div><div><dt>TP 2</dt><dd>${q(p.tp2)}</dd></div></dl>
-  <p class="mny">Ukuran <b>${units(z.u)} ${unitOf(a)}</b>. Kalau salah, rugi <b>${usd(z.ra)}</b>. Di TP 1 tutup sepertiga (untung <b>${usd(z.g1)}</b>) dan geser stop loss ke harga masuk. Kalau lanjut sampai TP 2, total untung <b>${usd(z.g2)}</b>.${z.half?` Ukuran sudah dipotong setengah, karena ${esc(halfWhy(a,p))}.`:''}</p>
+  <p class="mny">Ukuran <b>${units(z.u)} ${unitOf(a)}</b>. Kalau salah, rugi <b>${usd(z.ra)}</b>. Di TP 1 tutup sepertiga (untung <b>${usd(z.g1)}</b>) dan geser stop loss ke harga masuk. Kalau lanjut sampai TP 2, total untung <b>${usd(z.g2)}</b>. Kalau ${TI[v.tf].days} hari${v.c==='c'?'':' bursa'} belum selesai, tutup sisanya.${z.half?` Ukuran sudah dipotong setengah, karena ${esc(halfWhy(a,p))}.`:''}</p>
   <footer><button class="btn" data-go="${esc(a.id)}">Lihat grafik & cara pasang</button><button class="btn ghost" data-jr="${esc(a.id)}">Catat ke jurnal</button><span>${D.s}</span></footer></article>`;
 }
 function rowX(x){
   const v=x.v,a=x.a,px=price(a.id),c=ch24(a.id),st=v.st,[tt,tc]=st?trendT(st):['',''],q=y=>P(y+offOf(a.id),v.px);let tx='',bar='',al='';
   if(v.k==='wait'){const w=v.w,up=w.dir>0,on=hasAl(a.id,w),f=Math.max(3,Math.min(100,(1-w.da/1.5)*100));tx=`<b>${BJ(w.dir)}</b> kalau tembus ${up?'ke atas':'ke bawah'} <b class="lv ${up?'up':'dn'}">${q(w.lv)}</b>`;
-    bar=`<span class="tk ${up?'u':'d'}"><i style="width:${f.toFixed(0)}%"></i></span><small>${w.dist<=0?(v.mk?'sedang menembus, tunggu candle ditutup':'lewat di luar jam pasar, belum dihitung'):'kurang '+pct(Math.abs(w.dist),false)}${isWeak(a.id)?' · '+lc(EVL[evT(a.id)]):''}</small>`;
+    bar=`<span class="tk ${up?'u':'d'}"><i style="width:${f.toFixed(0)}%"></i></span><small>${w.dist<=0?(v.mk?'sedang menembus, tunggu candle ditutup':'lewat di luar jam pasar, belum dihitung'):'kurang '+pct(Math.abs(w.dist),false)}${isWeak(a.id,v.tf)?' · '+lc(EVL[evT(a.id,v.tf)]):''}</small>`;
     al=`<button class="bell ${on?'on':''}" data-al="${esc(a.id)}" aria-label="${on?'Alarm terpasang':'Pasang alarm'} ${esc(a.name)}" title="${on?'Alarm terpasang':'Pasang alarm di level ini'}">${ICO.bell}</button>`}
   else if(v.k==='run'){const R=nowR(v.o,v.px);tx=`<b>Sudah jalan</b>: ${BJ(v.o.dir)} sejak ${dhS(v.o.t)}, <b class="${R>=0?'up':'dn'}">${rT(R)}</b>`;bar=`<small>${v.o.w<1?'TP 1 sudah kena, SL di harga masuk':'Jangan kejar kalau belum ikut'}</small>`}
-  else if(isSig(v)){tx=`<b>${BJ(v.o.dir)}</b>, tapi hasil uji di aset ini lemah. Lebih baik lewati.`;bar=`<small>${EVL[evT(a.id)]}</small>`}
+  else if(isSig(v)){tx=`<b>${BJ(v.o.dir)}</b>, tapi hasil uji di aset ini lemah. Lebih baik lewati.`;bar=`<small>${EVL[evT(a.id,v.tf)]}</small>`}
   else if(v.k==='none'){tx=`<b>Lewati dulu.</b> ${noneT(v)}`}
   else if(v.k==='err'){tx=esc(v.msg)}else tx='Memuat…';
   return `<div class="rw k-${v.k}"><button class="go" data-go="${esc(a.id)}"><span class="nm"><b>${esc(a.name)}</b><small>${ok(px)?q(px):'…'} <span class="${c>=0?'up':'dn'}">${ok(c)?pct(c):''}</span></small></span><span class="dir ${tc}">${tc==='up'?ICO.up:tc==='dn'?ICO.dn:st?ICO.fl:''}<span>${tt}</span></span><span class="tx">${tx}</span><span class="br">${bar}</span></button>${al}</div>`;
 }
 function renderHome(){
   const P1=picks(),[h,s]=headline(P1),nh=nextHighAll();
-  $('hDate').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('hHead').textContent=h;$('hSub').textContent=s;$('hRun').textContent=runLine(P1.L);$('tip').hidden=!S.tip;
+  $('hDate').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('hHead').textContent=h;$('hSub').textContent=s;$('hRun').textContent=runLine(P1.L);$('tip').hidden=!S.tip;{const I=TI[pTF()],X=elsewhere();$('hTf').textContent=`${I.l}: ada sinyal ${I.wk}, posisi biasanya ditahan ${I.hold}, dan tiap sinyal berlaku ${I.life} jam.`;
+  $('hOth').hidden=!X.length;$('hOth').innerHTML=X.length?'<b>Ada sinyal di timeframe lain:</b>'+X.map(x=>`<button class="lnk" data-go="${esc(x.a.id)}" data-gtf="${x.tf}">${esc(x.a.name)} ${BJ(x.v.o.dir)} (${TI[x.tf].l})</button>`).join(''):''}
   $('hNow').innerHTML=P1.top.map(sigCard).join('')+(P1.more.length?'<h2>Juga aktif sekarang</h2>'+P1.more.map(sigCard).join(''):'');$('hNow').hidden=!P1.top.length;
   const used=new Set([...P1.top,...P1.more].map(x=>x.a.id));let H='';
   for(const g of [...GROUPS,'Lainnya']){const it=P1.L.filter(x=>(x.a.g||'Lainnya')===g&&!used.has(x.a.id));if(!it.length)continue;H+=`<h3>${GNAME[g]||g}</h3><div class="rws">${it.map(rowX).join('')}</div>`}
-  $('hList').innerHTML=H;$('hListT').textContent=P1.top.length?'Aset lain':'Yang ditunggu';
+  $('hList').innerHTML=H;$('hListT').textContent=(P1.top.length?'Aset lain':'Yang ditunggu')+' di '+TI[pTF()].l;
   const T=todayJ(),rs=T.map(jR).filter(r=>r!==null),sum=rs.reduce((a,b)=>a+b,0),n=T.length;
   $('dDots').innerHTML=Array.from({length:Math.min(8,Math.max(S.maxT,n))},(_,i)=>`<i class="${i<n?'f':''}"></i>`).join('');
   $('dCnt').innerHTML=`<b>${n>S.maxT?n+' trade':n+' dari '+S.maxT}.</b> `+(strk()>=2?'Dua kali rugi beruntun. Sebaiknya istirahat dulu.':n>S.maxT?'Lewat dari jatah ideal. Boleh, asal risiko per trade dikecilkan.':n===S.maxT?'Pas dengan jatah ideal. Analisanya tetap jalan.':n?'Masih di bawah jatah ideal.':'Belum ada trade hari ini.');
@@ -2042,39 +2118,49 @@ function renderScr(){
   $('scrH').innerHTML=cols.map(([k,t])=>`<th><button data-sort="${k}">${t}${S.sort.k===k?(S.sort.d>0?' ↑':' ↓'):''}</button></th>`).join('');
   const sel=$('scrG').value;$('scrG').innerHTML='<option value="">Semua kelompok</option>'+[...GROUPS,'Lainnya'].map(g=>`<option value="${g}"${g===sel?' selected':''}>${GNAME[g]}</option>`).join('');
   const q=$('scrQ').value.trim().toLowerCase(),only=$('scrA').checked,KO={buy:6,sell:6,open:5,wait:4,run:3,none:2,load:1,err:0};
-  let rows=all().filter(a=>(!sel||(a.g||'Lainnya')===sel)&&(!q||a.name.toLowerCase().includes(q)||a.sym.toLowerCase().includes(q))).map(a=>{const v=advice(a.id),r=rt1(a.id),e=EV[a.id];
+  let rows=all().filter(a=>(!sel||(a.g||'Lainnya')===sel)&&(!q||a.name.toLowerCase().includes(q)||a.sym.toLowerCase().includes(q))).map(a=>{const v=advice(a.id),r=rt1(a.id),e=evOf(a.id);
     return {a,v,name:a.name,px:price(a.id),ch:ch24(a.id),tr:v.st?v.st.trend:-9,k:KO[v.k]+(v.k==='wait'?Math.max(0,.99-v.w.da/10):0),lv:v.w?v.w.lv:NaN,da:v.w?v.w.dist:NaN,rsi:r?r.rsi:NaN,rt:r?r.rt.t:-9,rl:r?r.rt.lab:'–',ev:e?e.a:NaN}});
   if(only)rows=rows.filter(r=>isSig(r.v)||r.v.k==='wait');
   const k=S.sort.k in {name:1,px:1,ch:1,tr:1,k:1,lv:1,da:1,rsi:1,rt:1,ev:1}?S.sort.k:'k';rows.sort((x,y)=>{const a=x[k],b=y[k];return (typeof a==='string'?a.localeCompare(b):((ok(a)?a:-1e12)-(ok(b)?b:-1e12)))*S.sort.d});
-  $('scrB').innerHTML=rows.map(r=>{const v=r.v,[c,t]=chip(v),D=v.k==='wait'?[v.w.dir>0?'up':'dn','Tunggu '+bj(v.w.dir)]:isSig(v)?[isWeak(r.a.id)?'':v.o.dir>0?'up':'dn',t]:v.k==='run'?['','Sudah '+t]:['',v.k==='none'?'Lewati':v.k==='err'?'Tidak ada data':'Memuat…'],tt=v.st?trendT(v.st):['–',''];
-    return `<tr data-go="${esc(r.a.id)}"><td><b>${esc(r.name)}</b></td><td class="num">${ok(r.px)?P(r.px):'…'}</td><td class="${r.ch>=0?'up':'dn'}">${ok(r.ch)?pct(r.ch):''}</td><td class="${tt[1]}">${tt[0]}</td><td class="${D[0]}"><b>${D[1]}</b></td><td class="num">${ok(r.lv)?P(r.lv,r.px):'–'}</td><td class="num">${ok(r.da)?pct(Math.abs(r.da),false):'–'}</td><td class="num">${F(r.rsi,0)}</td><td>${r.rl}</td><td class="num">${ok(r.ev)?(r.ev>0?'+':'−')+F(Math.abs(r.ev),2)+'R':'belum'}</td></tr>`}).join('')||'<tr><td colspan="10"><small>Tidak ada aset yang cocok.</small></td></tr>';
+  $('scrB').innerHTML=rows.map(r=>{const v=r.v,[c,t]=chip(v),D=v.k==='wait'?[v.w.dir>0?'up':'dn','Tunggu '+bj(v.w.dir)]:isSig(v)?[isWeak(r.a.id,v.tf)?'':v.o.dir>0?'up':'dn',t]:v.k==='run'?['','Sudah '+t]:['',v.k==='none'?'Lewati':v.k==='err'?'Tidak ada data':'Memuat…'],tt=v.st?trendT(v.st):['–',''];
+    return `<tr data-go="${esc(r.a.id)}"><td><b>${esc(r.name)}</b></td><td class="num">${ok(r.px)?P(r.px):'…'}</td><td class="${r.ch>=0?'up':'dn'}">${ok(r.ch)?pct(r.ch):''}</td><td class="${tt[1]}">${tt[0]}</td><td class="${D[0]}"><b>${D[1]}</b></td><td class="num">${ok(r.lv)?P(r.lv,r.px):'–'}</td><td class="num">${ok(r.da)?r.da<=0?'sedang tembus':pct(r.da,false):'–'}</td><td class="num">${F(r.rsi,0)}</td><td>${r.rl}</td><td class="num">${ok(r.ev)?(r.ev>0?'+':'−')+F(Math.abs(r.ev),2)+'R':'belum'}</td></tr>`}).join('')||'<tr><td colspan="10"><small>Tidak ada aset yang cocok.</small></td></tr>';
 }
 /* =============== bukti uji =============== */
 /* hasil per tahun dari uji mesin ini pada data per jam 2010-2026, biaya 0,11% per trade: [tahun, sinyal, total R] */
-const YR=[[2010,112,1],[2011,142,-12.2],[2012,122,-4],[2013,131,18.9],[2014,151,13.8],[2015,188,11.9],[2016,236,33],[2017,318,84.1],[2018,244,19.4],[2019,269,57.5],[2020,329,132.8],[2021,258,8.4],[2022,156,-30.4],[2023,228,18.8],[2024,119,20.9],[2025,91,30.2],[2026,32,6.4]];
+const YRT={'1h':[[2010,112,1],[2011,142,-12.2],[2012,122,-4],[2013,131,18.9],[2014,151,13.8],[2015,188,11.9],[2016,236,33],[2017,318,84.1],[2018,244,19.4],[2019,269,57.5],[2020,329,132.8],[2021,258,8.4],[2022,156,-30.4],[2023,228,18.8],[2024,119,20.9],[2025,91,30.2],[2026,32,6.4]],
+ '4h':[[2010,45,-1.4],[2011,46,-1],[2012,47,6.7],[2013,53,4.2],[2014,71,9.6],[2015,62,16.6],[2016,84,13],[2017,114,39.7],[2018,93,9.4],[2019,103,29.9],[2020,124,49.8],[2021,92,7.4],[2022,56,-5.3],[2023,67,21.4],[2024,38,9.9],[2025,28,2],[2026,15,-6.9]],
+ '1d':[[2010,21,12],[2011,27,-9.7],[2012,25,9.5],[2013,33,7],[2014,44,-.3],[2015,36,2.3],[2016,49,17.9],[2017,67,28.2],[2018,57,-1.9],[2019,64,30.7],[2020,79,33.6],[2021,63,1.2],[2022,34,-4.3],[2023,41,14.9],[2024,17,7.5],[2025,12,3.3],[2026,3,1.1]]};
+/* ringkasan uji per timeframe: n sinyal, w untung, a rata-rata R, af setelah funding 0,02% per hari, ar sejak 2021 */
+const SUMT={'1h':{n:3126,w:.555,a:.131,af:.062,ar:.061,sl:'1,6%',ls:11,dd:46,bad:'Tiga tahun rugi (2011, 2012, 2022), sisanya untung.',mix:'4–5 kena stop loss, 3 kena TP 1 lalu impas, 1 ditutup di hari ke-10, dan 1 sampai TP 2'},'4h':{n:1138,w:.578,a:.18,af:.098,ar:.096,sl:'2,4%',ls:7,dd:20,bad:'Empat tahun rugi (2010, 2011, 2022, 2026), sisanya untung.',mix:'4 kena stop loss, 2–3 kena TP 1 lalu impas, 3 ditutup di hari ke-10, dan kurang dari 1 sampai TP 2'},'1d':{n:672,w:.573,a:.228,af:.102,ar:.14,sl:'4,5%',ls:6,dd:17,bad:'Empat tahun rugi atau impas (2011, 2014, 2018, 2022), sisanya untung.',mix:'4 kena stop loss, 2–3 kena TP 1 lalu impas, 2–3 ditutup di hari ke-30, dan 1 sampai TP 2'}};
+/* yang diuji tapi tidak dipakai */
+const NOT=[['15m, SL dan TP pendek',11922,'0,3%',.33,-.327],['1H, SL dan TP pendek, maksimal 1 hari',5848,'0,4%',.38,-.194],['1H, SL lebih lebar sedikit, maksimal 1 hari',4774,'0,6%',.41,-.072]];
 const TECH=[['Sistem ini, tanpa perak, Brent, dan S&P 500',2293,.563,.184,1],['Sistem ini, semua aset',3126,.555,.131,1],['Sinyal yang sama, semua ditutup dalam 24 jam',4060,.49,.028],['Tembus level tanpa melihat tren harian',14100,.368,-.104],['EMA 20 memotong EMA 50',8737,.35,-.124],['Koreksi ke EMA 20 searah tren',14331,.359,-.146],['Pola engulfing',27195,.38,-.149],['Jual saham AS saat tembus ke bawah',522,.322,-.156],['MACD memotong garis sinyal',21238,.35,-.166],['Skor lama Radar (75+)',24191,.387,-.166],['RSI jenuh 30/70',18246,.384,-.208],['Sapuan likuiditas / gagal tembus',25867,.339,-.272]];
-const EVN={xau:'Emas',xag:'Perak',wti:'Minyak WTI',brent:'Minyak Brent',spx:'S&P 500',ndx:'Nasdaq 100',aapl:'Apple',tsla:'Tesla',nvda:'NVIDIA (data harian)',btc:'Bitcoin'};
+const EVN={xau:'Emas',xag:'Perak',wti:'Minyak WTI',brent:'Minyak Brent',spx:'S&P 500',ndx:'Nasdaq 100',aapl:'Apple',tsla:'Tesla',nvda:'NVIDIA',btc:'Bitcoin'};
 function yrSVG(el){
-  const W=Math.max(300,el.clientWidth||600),H=230,n=YR.length,mx=Math.max(...YR.map(y=>y[2])),mn=Math.min(...YR.map(y=>y[2])),pt=22,pb=40,sc=(H-pt-pb)/(mx-mn),y0=pt+mx*sc,bw=(W-4)/n;
+  const YR=YRT[pTF()],W=Math.max(300,el.clientWidth||600),H=230,n=YR.length,mx=Math.max(...YR.map(y=>y[2])),mn=Math.min(...YR.map(y=>y[2])),pt=22,pb=40,sc=(H-pt-pb)/(mx-mn),y0=pt+mx*sc,bw=(W-4)/n;
   el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.setAttribute('height',H);
   el.innerHTML=YR.map(([y,k,r],i)=>{const h=Math.max(2,Math.abs(r)*sc),x=2+i*bw,neg=r<0;return `<g><title>${y}: ${k} sinyal, total ${rT(r)}</title><rect x="${(x+bw*.14).toFixed(1)}" y="${(neg?y0:y0-h).toFixed(1)}" width="${(bw*.72).toFixed(1)}" height="${h.toFixed(1)}" rx="2" style="fill:${neg?'var(--dn)':'var(--up)'}"/><text x="${(x+bw/2).toFixed(1)}" y="${(neg?y0+h+12:y0-h-5).toFixed(1)}" text-anchor="middle" class="v">${r>0?'+':'−'}${F(Math.abs(r),0)}</text><text x="${(x+bw/2).toFixed(1)}" y="${H-4}" text-anchor="middle" class="x">${bw<30?'’'+String(y).slice(2):y}</text></g>`}).join('')+`<line x1="0" x2="${W}" y1="${y0}" y2="${y0}" style="stroke:var(--mut)"/>`;
 }
 function renderBukti(){
-  yrSVG($('yrC'));
+  yrSVG($('yrC'));const tf=pTF(),lb=TI[tf].l,Z=SUMT[tf],u10=x=>(x>0?'+':'−')+'$'+F(Math.abs(x*10),2);
   const r2=x=>(x>0?'+':x<0?'−':'')+F(Math.abs(x),2)+'R';
-  $('evAll').innerHTML=['tsla','btc','aapl','nvda','wti','ndx','xau','spx','xag','brent'].map(id=>{const e=EV[id];return `<tr><td><b>${esc(EVN[id])}</b></td><td>${e.y}</td><td class="num">${F(e.n,0)}</td><td class="num">${F(e.w*100,0)}%</td><td class="num ${e.a>0?'up':'dn'}"><b>${r2(e.a)}</b></td><td class="num ${e.nr?(e.ar>0?'up':'dn'):''}">${e.nr?r2(e.ar):'tidak ada data'}</td><td>${EVL[e.t]}</td></tr>`}).join('');
+  document.querySelectorAll('.btf').forEach(e=>e.textContent=lb);
+  $('tfCmp').innerHTML=PTF.map(t=>{const z=SUMT[t],I=TI[t];return `<tr class="${t===tf?'me':''}"><td><b>${I.l}</b></td><td class="num up"><b>${u10(z.a)}</b></td><td class="num up">${u10(z.af)}</td><td class="num up">${u10(z.ar)}</td><td class="num">${F(z.w*100,0)}%</td><td class="num">${z.sl}</td><td>${I.wk}</td><td>${I.hold}</td></tr>`}).join('')+NOT.map(([n,k,sl,w,a])=>`<tr><td>${n}</td><td class="num dn"><b>${u10(a)}</b></td><td class="num">–</td><td class="num">–</td><td class="num">${F(w*100,0)}%</td><td class="num">${sl}</td><td colspan="2">tidak dipakai</td></tr>`).join('');
+  $('trio').innerHTML=`<div><b>${F(Z.n,0)}</b><span>sinyal ${lb} diuji, sudah dipotong biaya 0,11% per trade, setara masuk dan keluar dengan market order di Bybit perpetual</span></div><div><b>5–6 dari 10</b><span>sinyal untung, kebanyakan untung kecil. Yang rugi biasanya sebesar stop loss</span></div><div><b class="up">${r2(Z.a)}</b><span>rata-rata per sinyal. Kalau risiko $10 per trade, rata-rata ${u10(Z.a)}. Sejak 2021 lebih kecil: ${r2(Z.ar)}</span></div>`;
+  $('yrBad').textContent=Z.bad;$('mix').textContent=Z.mix;$('rugi').textContent=`Di uji ${lb} pernah ${Z.ls} kali berturut-turut, dan penurunan terdalamnya ${Z.dd}R. Dengan risiko 1% per trade itu sekitar −${F((1-Math.pow(.99,Z.dd))*100,0)}% modal, dengan 0,5% sekitar −${F((1-Math.pow(.995,Z.dd))*100,0)}%. Mulailah dari 0,5%.`;
+  $('evAll').innerHTML=['btc','aapl','nvda','tsla','xau','wti','ndx','spx','xag','brent'].filter(id=>EVT[tf][id]).sort((x,y)=>EVT[tf][y].a-EVT[tf][x].a).map(id=>{const e=EVT[tf][id];return `<tr><td><b>${esc(EVN[id])}</b>${e.d?' <small>(data harian)</small>':''}</td><td>${e.y}</td><td class="num">${F(e.n,0)}</td><td class="num">${F(e.w*100,0)}%</td><td class="num ${e.a>0?'up':'dn'}"><b>${r2(e.a)}</b></td><td class="num ${e.nr?(e.ar>0?'up':'dn'):''}">${e.nr?r2(e.ar):'tidak ada data'}</td><td>${EVL[e.t]}</td></tr>`}).join('');
   const m=.3;$('tech').innerHTML=TECH.map(([n,k,w,a,me])=>`<tr class="${me?'me':''}"><td>${me?`<b>${n}</b>`:n}</td><td class="num">${F(k,0)}</td><td class="num">${F(w*100,0)}%</td><td class="tbx"><span class="${a>0?'p':'n'}" style="--w:${(Math.abs(a)/m*50).toFixed(1)}%"></span></td><td class="num ${a>0?'up':'dn'}"><b>${r2(a)}</b></td></tr>`).join('');
   runBT();
 }
-function btSelect(){$('btAsset').innerHTML=all().filter(a=>SY[a.id]&&SY[a.id].X).map(a=>`<option value="${esc(a.id)}"${a.id===S.bt?' selected':''}>${esc(a.name)}</option>`).join('');$('btFee').value=String(S.fee)}
+function btSelect(){$('btAsset').innerHTML=all().filter(a=>{const y=syOf(a.id);return y&&y.X}).map(a=>`<option value="${esc(a.id)}"${a.id===S.bt?' selected':''}>${esc(a.name)}</option>`).join('');$('btFee').value=String(S.fee)}
 function runBT(){
-  btSelect();const y=SY[S.bt];if(!y||!y.X){$('btTiles').innerHTML='';$('btVerdict').textContent='Menunggu data…';$('btTrades').innerHTML='';$('btAll').innerHTML='';$('btCurve').innerHTML='';return}
+  btSelect();const y=syOf(S.bt);if(!y||!y.X){$('btTiles').innerHTML='';$('btVerdict').textContent='Menunggu data…';$('btTrades').innerHTML='';$('btAll').innerHTML='';$('btCurve').innerHTML='';return}
   const T=y.run.T,s=E.sys.stat(T),a=find(S.bt),d0=y.X.t[0],d1=y.X.t[y.X.n-1],days=Math.round((d1-d0)/86400);
   $('btTiles').innerHTML=[[s.k,'sinyal selesai'],[s.k?`${s.w} dari ${s.k}`:'–','untung'],[s.k?r1(s.avg):'–','rata-rata per sinyal'],[s.k?rT(s.tot):'–','total'],[s.k?F(s.dd,1)+'R':'–','penurunan terdalam']].map(t=>`<div class="tile"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
-  $('btVerdict').textContent=`${a.name}, ${days} hari terakhir (${fd(d0,false)} sampai ${fd(d1,false)}). ${s.k<20?'Sinyalnya masih terlalu sedikit untuk menilai; pakai hasil uji panjang di atas sebagai pegangan.':'Bandingkan dengan hasil uji panjang di atas.'}`;
+  $('btVerdict').textContent=`${a.name} di ${TI[pTF()].l}, ${days} hari terakhir (${fd(d0,false)} sampai ${fd(d1,false)}). ${s.k<20?'Sinyalnya masih terlalu sedikit untuk menilai; pakai hasil uji panjang di atas sebagai pegangan.':'Bandingkan dengan hasil uji panjang di atas.'}`;
   curveSVG($('btCurve'),s.cv,180);
-  $('btTrades').innerHTML=T.slice(-30).reverse().map(t=>`<tr><td>${new Date(t.t*1000).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</td><td class="${t.dir>0?'up':'dn'}"><b>${BJ(t.dir)}</b></td><td class="num">${P(t.e)}</td><td class="num">${P(t.sl0,t.e)}</td><td>${{SL:'Stop loss',BE:'TP 1, sisanya impas',TP:'TP 1 dan TP 2',T:'Ditutup setelah 10 hari'}[t.why]}</td><td class="${t.R>0?'up':'dn'}"><b>${rT(t.R)}</b></td></tr>`).join('')||'<tr><td colspan="6"><small>Belum ada sinyal selesai di periode ini.</small></td></tr>';
-  let tk=0,tw=0,tr=0;$('btAll').innerHTML=all().filter(a=>SY[a.id]&&SY[a.id].run).map(a=>{const q=E.sys.stat(SY[a.id].run.T);tk+=q.k;tw+=q.w;tr+=q.tot;return `<tr><td><button class="lnk" data-bt="${esc(a.id)}">${esc(a.name)}</button></td><td class="num">${q.k}</td><td class="num">${q.w}</td><td class="num ${q.tot>0?'up':q.tot<0?'dn':''}"><b>${q.k?rT(q.tot):'–'}</b></td></tr>`}).join('')+`<tr class="sum"><td><b>Semua</b></td><td class="num"><b>${tk}</b></td><td class="num"><b>${tw}</b></td><td class="num ${tr>0?'up':'dn'}"><b>${rT(tr)}</b></td></tr>`;
+  $('btTrades').innerHTML=T.slice(-30).reverse().map(t=>`<tr><td>${new Date(t.t*1000).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</td><td class="${t.dir>0?'up':'dn'}"><b>${BJ(t.dir)}</b></td><td class="num">${P(t.e)}</td><td class="num">${P(t.sl0,t.e)}</td><td>${{SL:'Stop loss',BE:'TP 1, sisanya impas',TP:'TP 1 dan TP 2',T:`Ditutup setelah ${TI[pTF()].days} hari`}[t.why]}</td><td class="${t.R>0?'up':'dn'}"><b>${rT(t.R)}</b></td></tr>`).join('')||'<tr><td colspan="6"><small>Belum ada sinyal selesai di periode ini.</small></td></tr>';
+  let tk=0,tw=0,tr=0;$('btAll').innerHTML=all().filter(a=>{const y=syOf(a.id);return y&&y.run}).map(a=>{const q=E.sys.stat(syOf(a.id).run.T);tk+=q.k;tw+=q.w;tr+=q.tot;return `<tr><td><button class="lnk" data-bt="${esc(a.id)}">${esc(a.name)}</button></td><td class="num">${q.k}</td><td class="num">${q.w}</td><td class="num ${q.tot>0?'up':q.tot<0?'dn':''}"><b>${q.k?rT(q.tot):'–'}</b></td></tr>`}).join('')+`<tr class="sum"><td><b>Semua</b></td><td class="num"><b>${tk}</b></td><td class="num"><b>${tw}</b></td><td class="num ${tr>0?'up':'dn'}"><b>${rT(tr)}</b></td></tr>`;
 }
 const r1=x=>(x>0?'+':x<0?'−':'')+F(Math.abs(x),2)+'R';
 /* =============== academy =============== */
@@ -2231,7 +2317,8 @@ function route(){const v=view();
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 function go(v){if(location.hash!=='#'+v)location.hash=v;else route()}
 function select(id){if(!find(id))return;S.cur=id;save();lastPx=null;hoverIdx=null;wsClose();if(S.tf==='1h')from1h(id);renderWL();renderAsset();wsConnect();const d=cur();if(!d||!d.raw)loadTF(id,S.tf).then(()=>{if(S.cur===id){renderAsset();wsConnect()}});if(S.det&&S.btab==='mtf')mtfLoad(id)}
-function setTF(tf){if(!TFS[tf]||tf===S.tf)return;S.tf=tf;save();wsClose();shown='';if(tf==='1h')from1h(S.cur);renderAsset();loadTF(S.cur,tf).then(()=>{if(S.tf===tf){renderAsset();wsConnect()}})}
+/* timeframe yang dipilih berlaku di semua halaman */
+function setTF(tf){if(!TFS[tf]||tf===S.tf)return;S.tf=tf;save();wsClose();shown='';if(tf==='1h')from1h(S.cur);const v=view();if(v==='backtest')renderBukti();else if(v!=='analisa')paintAll();renderAsset();if(v==='analisa')renderWL();status();loadTF(S.cur,tf).then(()=>{if(S.tf===tf){renderAsset();wsConnect()}})}
 function setDet(v){S.det=v?1:0;save();document.body.classList.toggle('det',!!S.det);$('detBtn').textContent=S.det?'Sembunyikan detail teknikal':'Tampilkan detail teknikal';$('detBtn').setAttribute('aria-expanded',!!S.det);$('detBox').hidden=!S.det;renderOvl();buildSub();const d=cur();if(d&&d.A){vis();markers(d);lines(d);legend();if(S.det)renderBtab()}}
 document.addEventListener('click',e=>{
   const t=e.target;let x;
@@ -2243,7 +2330,7 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-jr]')){toJr(x.dataset.jr);return}
   if(x=t.closest('[data-cal]')){S.calLv=+x.dataset.cal;save();renderCal();return}
   if(x=t.closest('[data-lang]')){S.nl=x.dataset.lang;save();renderNews();return}
-  if(x=t.closest('[data-go]')){select(x.dataset.go);go('analisa');return}
+  if(x=t.closest('[data-go]')){if(x.dataset.gtf)setTF(x.dataset.gtf);select(x.dataset.go);go('analisa');return}
   if(x=t.closest('[data-goto]')){go(x.dataset.goto);return}
   if(x=t.closest('[data-sel]')){select(x.dataset.sel);if(innerWidth<900)scrollTo(0,0);return}
   if(x=t.closest('[data-ov]')){const k=x.dataset.ov;S.ovl[k]=S.ovl[k]?0:1;save();renderOvl();vis();const d=cur();if(d&&d.A){lines(d);markers(d);legend()}return}
@@ -2254,8 +2341,8 @@ document.addEventListener('click',e=>{
   if(x=t.closest('[data-jed]')){const j=J.find(q=>q.id===x.dataset.jed);if(j){jFill(j);$('jForm').scrollIntoView()}return}
   if(x=t.closest('[data-jdel]')){if(confirm('Hapus trade ini dari jurnal?')){J=J.filter(q=>q.id!==x.dataset.jdel);LS.set('jrnl',J);renderJ();rpCnt()}return}
   if(x=t.closest('[data-aldel]')){AL=AL.filter(a=>String(a.id)!==x.dataset.aldel);LS.set('alerts',AL);renderAL();return}
-  if(x=t.closest('[data-del]')){const id=x.dataset.del;custom=custom.filter(c=>c.id!==id);LS.set('custom',custom);LS.del('d.'+id);for(const tf of TFL)delete DT[key(id,tf)];delete H1[id];delete SY[id];idb.del(id);if(S.cur===id)select('xau');if(S.bt===id)S.bt='xau';save();paintAll();tickerConnect();return}
-  if(x=t.closest('[data-csvdel]')){const id=x.dataset.csvdel;LS.del('d.'+id);if(H1[id]&&H1[id].src==='up'){delete H1[id];delete SY[id]}for(const tf of TFL){const d=DT[key(id,tf)];if(d&&d.src==='up')delete DT[key(id,tf)]}renderSet();cycle(true);return}
+  if(x=t.closest('[data-del]')){const id=x.dataset.del;custom=custom.filter(c=>c.id!==id);LS.set('custom',custom);LS.del('d.'+id);for(const tf of TFL)delete DT[key(id,tf)];delete H1[id];syDel(id);idb.del(id);if(S.cur===id)select('xau');if(S.bt===id)S.bt='xau';save();paintAll();tickerConnect();return}
+  if(x=t.closest('[data-csvdel]')){const id=x.dataset.csvdel;LS.del('d.'+id);if(H1[id]&&H1[id].src==='up'){delete H1[id];syDel(id)}for(const tf of TFL){const d=DT[key(id,tf)];if(d&&d.src==='up')delete DT[key(id,tf)]}renderSet();cycle(true);return}
   if(x=t.closest('[data-les]')){if(x.disabled)return;S.les=+x.dataset.les;S.ac='les';save();renderAcad();if(innerWidth<1000)$('lRead').scrollIntoView();else $('lRead').scrollIntoView({block:'start'});return}
   if(x=t.closest('#acTab [data-a]')){S.ac=x.dataset.a;save();renderAcad();return}
   if(t.id==='exStart'){startExam();return}
